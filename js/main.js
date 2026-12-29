@@ -5,7 +5,9 @@
 (function () {
   "use strict";
 
-  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Reencontrarse: el movimiento corre siempre, también con "Reducir movimiento" activado en el teléfono
+     (pedido expreso: sin esto no arrancaban los videos ni el carrusel). Los videos tienen botón de pausa. */
+  var prefersReduced = false;
 
   /* ---------- Footer reveal: measure fixed footer height ---------- */
   var footer = document.querySelector(".site-footer");

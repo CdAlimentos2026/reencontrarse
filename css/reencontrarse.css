@@ -256,9 +256,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .footer-grid { margin-top: 40px; gap: 24px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-pause { display: none; }
-}
 
 /* ============================================================
    MANUAL DE IDENTIDAD VISUAL v1.0 (dic. 2026), aplicado sobre Tolva.
@@ -387,10 +384,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .page-hero--bts { min-height: 88svh; }
   .rec { top: 84px; }
   .bts-pause { top: 80px; right: var(--pad-x); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rec-dot { animation: none; }
-  .bts-pause { display: grid; place-items: center; }
 }
 
 /* Carrusel: margen chico a la izquierda, igual al de la página */

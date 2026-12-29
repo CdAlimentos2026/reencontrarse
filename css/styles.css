@@ -888,13 +888,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ============ Reduced motion ============ */
 
-@media (prefers-reduced-motion: reduce) {
-  .spin-text { animation: none; }
-  .reviews-row { animation: none; flex-wrap: wrap; width: auto; padding: 0 var(--pad-x); }
-  .reviews-marquee { mask-image: none; -webkit-mask-image: none; }
-  .lot-more { opacity: 1; transform: none; }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
+/* Reencontrarse: bloque quitado a pedido; el movimiento corre siempre. */

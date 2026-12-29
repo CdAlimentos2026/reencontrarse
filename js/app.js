@@ -133,7 +133,7 @@
   window.addEventListener("hashchange", ruta);
 
   /* ---------- Video del hero: carga diferida, respeta movimiento reducido ---------- */
-  let pausado = calmo;
+  let pausado = false;   // arranca solo siempre; el botón de pausa queda a mano
   const hv = $("#heroVideo"), hb = $("#heroPause");
   function videoHero() {
     if (!hv.getAttribute("src")) return;
@@ -144,7 +144,7 @@
   function videoBts() {
     const bv = $("#btsVideo"), bb = $("#btsPause");
     if (!bv) return;
-    const quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
+    const quieto = bv.dataset.pausado === "1";
     bb.textContent = quieto ? "▶" : "❚❚"; bb.setAttribute("aria-pressed", quieto);
     bb.setAttribute("aria-label", quieto ? "Reproducir el video" : "Pausar el video");
     if (vistaActual === "partners" && !quieto) {
@@ -163,7 +163,7 @@
      El video es más ancho que la pantalla; se mueve con transform (fluido también en Safari). */
   (function inclinar() {
     const bv = $("#btsVideo"), boton = $("#btsMover");
-    if (!bv || calmo || !matchMedia("(max-width: 760px)").matches || !("DeviceOrientationEvent" in window)) return;
+    if (!bv || !matchMedia("(max-width: 760px)").matches || !("DeviceOrientationEvent" in window)) return;
     let meta = 0, actual = 0, andando = false, recibe = false;
     const rango = () => Math.max(0, (bv.offsetWidth - bv.parentElement.offsetWidth) / 2);
     const paso = () => {
@@ -205,7 +205,7 @@
   })();
 
   $("#btsPause").addEventListener("click", () => {
-    const bv = $("#btsVideo"), quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
+    const bv = $("#btsVideo"), quieto = bv.dataset.pausado === "1";
     bv.dataset.pausado = quieto ? "0" : "1"; videoBts();
   });
   function pintaPausa() {
@@ -218,7 +218,13 @@
     if (!pausado && !hv.getAttribute("src")) hv.src = "assets/hero-full.mp4";
     videoHero();
   });
-  if (!pausado && !(navigator.connection && navigator.connection.saveData)) {
+  /* Si el teléfono frenó el arranque automático (ahorro de batería), arranca con el primer toque o al deslizar */
+  ["touchend", "click", "scroll"].forEach(ev => window.addEventListener(ev, () => {
+    if (pausado || vistaActual !== "inicio") return;
+    if (!hv.getAttribute("src")) hv.src = "assets/hero-full.mp4";
+    if (hv.paused) videoHero();
+  }, { passive: true }));
+  {
     const cargar = () => setTimeout(() => { hv.src = "assets/hero-full.mp4"; videoHero(); }, 500);
     if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
   }
