@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/hero-flor.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=6" />
-  <link rel="stylesheet" href="css/reencontrarse.css?v=37" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=39" />
 
   <script type="application/ld+json">
   {
@@ -130,6 +130,7 @@
 
     <!-- ============ IMAGE MARQUEE ============ -->
     <section class="marquee" aria-label="Desde el estudio">
+      <p class="section-label marquee-label">— Quiénes ya pasaron por el estudio</p>
       <p class="marquee-ghost" aria-hidden="true">VIDA&nbsp;CONSCIENTE</p>
       <div class="marquee-rows">
         <div class="marquee-row" data-dir="1">
@@ -271,9 +272,11 @@
             <p class="tour-kicker">Cómo aparece tu marca</p>
             <h3 class="tour-titulo">Presenta el programa</h3>
             <p class="tour-nota">La marca que auspicia todo el programa: abre y cierra cada episodio.</p>
+            <a class="tour-link" href="#form-partners">Quiero sumar mi marca <span aria-hidden="true">→</span></a>
           </article>
         </div>
-        <p class="scrolly-pista" aria-hidden="true">Deslizá hacia abajo para ver todas las opciones <span>↓</span></p>
+        <p class="scrolly-pista" aria-hidden="true"><b id="tourN">1 de 12</b> · Deslizá hacia abajo para ver todas las opciones <span>↓</span></p>
+        <button class="tour-saltar" type="button" id="tourSaltar">Saltar el recorrido ↓</button>
         <div class="scrolly-barra" aria-hidden="true"><span></span></div>
       </div>
     </section>
@@ -321,15 +324,19 @@
       <p class="form-lead">Y te contactamos para charlar.</p>
       <form id="fPartners" novalidate data-endpoint="PARTNERS" data-ev="enviar_partner" data-ok="Gracias. Te escribimos en menos de 48 horas hábiles.">
         <div class="f2">
-          <div class="field"><label for="p-nombre">Nombre</label><input type="text" id="p-nombre" name="nombre" autocomplete="name" required></div>
-          <div class="field"><label for="p-marca">Marca</label><input type="text" id="p-marca" name="marca" autocomplete="organization" required></div>
+          <div class="field"><label for="p-nombre">Tu nombre</label><input type="text" id="p-nombre" name="nombre" autocomplete="name" required></div>
+          <div class="field"><label for="p-marca">Tu marca</label><input type="text" id="p-marca" name="marca" autocomplete="organization" required></div>
         </div>
         <div class="f2">
-          <div class="field"><label for="p-rubro">Rubro</label><input type="text" id="p-rubro" name="rubro" required></div>
-          <div class="field"><label for="p-web">Web o Instagram</label><input type="text" id="p-web" name="web" required></div>
+          <div class="field"><label for="p-email">Email</label><input type="email" id="p-email" name="email" autocomplete="email" placeholder="nombre@tumarca.com" required></div>
+          <div class="field"><label for="p-wa">WhatsApp</label><input type="tel" id="p-wa" name="whatsapp" autocomplete="tel" required></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="p-rubro">Rubro</label><input type="text" id="p-rubro" name="rubro" placeholder="Ej.: cosmética natural" required></div>
+          <div class="field"><label for="p-web">Web o Instagram</label><input type="text" id="p-web" name="web" placeholder="@tumarca o tumarca.com" required></div>
         </div>
         <fieldset>
-          <legend>¿Qué formato te interesa? <span class="opt">(podés marcar varios)</span></legend>
+          <legend>¿Qué te interesa? <span class="opt">(podés marcar varios)</span></legend>
           <div class="checks" data-group="formatos" data-required>
             <label class="check"><input type="checkbox" name="formatos" value="Canje de catering"><span>Canje de catering</span></label>
             <label class="check"><input type="checkbox" name="formatos" value="Zócalo en el episodio"><span>Zócalo en el episodio</span></label>
@@ -342,8 +349,8 @@
           <p class="err" data-err="formatos" role="alert"></p>
         </fieldset>
         <div class="field">
-          <label for="p-pres">Presupuesto aproximado</label>
-          <select id="p-pres" name="presupuesto" required>
+          <label for="p-pres">Presupuesto aproximado <span class="opt">(opcional)</span></label>
+          <select id="p-pres" name="presupuesto">
             <option value="">Elegí un rango</option>
             <option>Canje de producto o servicio</option>
             <option>Hasta USD 500</option>
@@ -353,13 +360,10 @@
             <option>Prefiero conversarlo</option>
           </select>
         </div>
-        <div class="f2">
-          <div class="field"><label for="p-email">Email</label><input type="email" id="p-email" name="email" autocomplete="email" required></div>
-          <div class="field"><label for="p-wa">WhatsApp</label><input type="tel" id="p-wa" name="whatsapp" autocomplete="tel" required></div>
-        </div>
         <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
         <p class="fmsg" role="alert"></p>
         <button class="btn-gold" type="submit">Enviar</button>
+        <p class="form-nota">Te escribimos en menos de 48 horas hábiles.</p>
       </form>
     </section>
   </main>
@@ -628,7 +632,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="js/config.js?v=3"></script>
   <script src="js/main.js?v=7"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/app.js?v=23"></script>
   <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
 </body>
 </html>

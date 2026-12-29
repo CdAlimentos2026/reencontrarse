@@ -606,3 +606,25 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .tour-play-txt { position: absolute; left: 50%; top: 69%; transform: translateX(-50%); padding: 0.4em 0.9em; border-radius: 999px; background: rgba(11,10,8,0.78); color: var(--bone);
   font: 700 clamp(7px, 1.2cqw, 15px)/1 Montserrat, system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
 .cel video { object-position: center; }
+
+/* Repaso con heurísticas: dónde estoy, cómo salgo, qué sigue */
+.scrolly-pista b { color: var(--gold); font-weight: 700; }
+.tour-saltar { position: absolute; right: var(--pad-x); top: 84px; z-index: 2; border: 1px solid rgba(242,235,221,0.35); border-radius: 999px; padding: 8px 14px; min-height: 36px;
+  background: rgba(18,12,7,0.72); color: var(--bone); font: 600 0.74rem/1 Montserrat, system-ui, sans-serif; letter-spacing: 0.04em; cursor: pointer; }
+.tour-saltar:hover { border-color: var(--gold); color: var(--gold); }
+.marquee-label { padding: 0 var(--pad-x); margin-bottom: 18px; }
+.form-nota { margin-top: 14px; font: 500 0.88rem/1.4 Montserrat, system-ui, sans-serif; color: rgba(242,235,221,0.7); }
+.field input::placeholder { color: rgba(242,235,221,0.35); }
+@media (min-width: 761px) and (orientation: landscape) {
+  .scrolly-pista { left: var(--pad-x); transform: none; }
+  .tour-cap:last-child.activa { transform: translateY(calc(-50% + 34svh)); }
+  .tour-cap:last-child .tour-link { margin-top: 12px; }
+  .scrolly-pin[data-cap="9"] .tour-stage video { transform: scale(1.08) translate(27%, -11%); }
+}
+@media (max-width: 760px) {
+  .tour-saltar { top: 70px; padding: 6px 12px; min-height: 32px; font-size: 0.7rem; }
+  .scrolly-pista { font-size: 0.66rem; max-width: calc(100vw - 24px); }
+  #v-partners .about { padding-top: 64px; padding-bottom: 56px; }
+  #v-partners .partners { padding-top: 64px; padding-bottom: 16px; }
+  #v-partners .form-section { padding-top: 72px; padding-bottom: 80px; }
+}

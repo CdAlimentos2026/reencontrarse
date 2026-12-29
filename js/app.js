@@ -242,7 +242,8 @@
     const SEG = [0, 6, 11.5, 17.5, 23.5, 29.5, 35.5, 43.5, 49.5, 55.8];
     /* qué tramo del video acompaña a cada capítulo, y los pasos de scroll: los zócalos tienen uno cada uno */
     const TRAMO = [0, 1, 2, 3, 0, 4, 5, 6, 7, 8];
-    const foto = $(".tour-foto", sec), lapiz = foto.getContext("2d");
+    const foto = $(".tour-foto", sec), lapiz = foto.getContext("2d"), cuenta = $("#tourN"), saltarBtn = $("#tourSaltar");
+    if (saltarBtn) saltarBtn.addEventListener("click", () => window.scrollTo({ top: sec.getBoundingClientRect().bottom + scrollY - 40, behavior: "smooth" }));
     const PASOS = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [6, 0], [7, 0], [8, 0], [9, 0]];
     let cap = -1, cerca = false, pedido = false, andando = false;
     const contar = el => {
@@ -295,7 +296,8 @@
       const k = Math.max(0, Math.min(1, -r.top / largo));
       barra.style.setProperty("--avance", k.toFixed(4));
       sec.classList.toggle("avanzo", k > 0.02);
-      const paso = PASOS[Math.min(PASOS.length - 1, Math.floor(k * PASOS.length))];
+      const nPaso = Math.min(PASOS.length - 1, Math.floor(k * PASOS.length)), paso = PASOS[nPaso];
+      if (cuenta) cuenta.textContent = (nPaso + 1) + " de " + PASOS.length;
       poner(paso[0], paso[1]);
     };
     window.addEventListener("scroll", scrolly.medir, { passive: true });
