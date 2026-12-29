@@ -215,17 +215,17 @@
   pintaPausa();
   hb.addEventListener("click", () => {
     pausado = !pausado; pintaPausa();
-    if (!pausado && !hv.getAttribute("src")) hv.src = "assets/hero-full.mp4";
+    if (!pausado && !hv.getAttribute("src")) hv.src = "assets/hero-flor.mp4";
     videoHero();
   });
   /* Si el teléfono frenó el arranque automático (ahorro de batería), arranca con el primer toque o al deslizar */
   ["touchend", "click", "scroll"].forEach(ev => window.addEventListener(ev, () => {
     if (pausado || vistaActual !== "inicio") return;
-    if (!hv.getAttribute("src")) hv.src = "assets/hero-full.mp4";
+    if (!hv.getAttribute("src")) hv.src = "assets/hero-flor.mp4";
     if (hv.paused) videoHero();
   }, { passive: true }));
   {
-    const cargar = () => setTimeout(() => { hv.src = "assets/hero-full.mp4"; videoHero(); }, 500);
+    const cargar = () => setTimeout(() => { hv.src = "assets/hero-flor.mp4"; videoHero(); }, 500);
     if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
   }
 
