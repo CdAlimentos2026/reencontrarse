@@ -116,6 +116,7 @@
       if (META_PIXEL_ID && window.fbq) fbq("track", "PageView");
       videoHero();
       videoBts();
+      scrolly();
       refrescar();                 // ScrollTrigger recalcula con la vista nueva y después se sube
       window.scrollTo(0, 0);
       if (!destino) requestAnimationFrame(() => window.scrollTo(0, 0));
@@ -227,6 +228,71 @@
   {
     const cargar = () => setTimeout(() => { hv.src = "assets/hero-flor.mp4"; videoHero(); }, 500);
     if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
+  }
+
+  /* ---------- Partners: la audiencia en datos. El video avanza con el scroll ---------- */
+  function scrolly() {
+    const sec = $("#audiencia"), v = $("#scrollyVideo");
+    if (!sec || !v) return;
+    if (scrolly.listo) { scrolly.medir(); return; }
+    if (vistaActual !== "partners") return;
+    scrolly.listo = true;
+    const pin = v.parentElement, barra = $(".scrolly-barra span", sec);
+    /* pantalla vertical: versión celular; horizontal: versión de compu */
+    const vertical = () => innerHeight > innerWidth;
+    let esVertical = null;
+    const cargar = () => {
+      if (esVertical === vertical()) return;
+      esVertical = vertical();
+      const nombre = esVertical ? "auspiciantes-cel" : "auspiciantes-pc";
+      v.poster = "assets/img/" + nombre + ".webp";
+      /* se baja entero antes de usarlo: así saltar de cuadro es instantáneo y no depende de la red */
+      const pedido = esVertical;
+      fetch("assets/" + nombre + ".mp4").then(r => r.blob()).then(b => {
+        if (pedido !== esVertical) return;
+        v.src = URL.createObjectURL(b);
+        v.load();
+        /* en iPhone el video recién acepta moverse a un cuadro después de un play; se pausa enseguida */
+        const p = v.play(); if (p) p.then(() => { v.pause(); scrolly.medir(); }).catch(() => {});
+      }).catch(() => { v.src = "assets/" + nombre + ".mp4"; });
+    };
+    /* el fondo copia el color del borde del video, así no se ven franjas a los costados */
+    const lienzo = document.createElement("canvas"); lienzo.width = lienzo.height = 2;
+    const tinta = lienzo.getContext("2d", { willReadFrequently: true });
+    const fondo = () => {
+      try {
+        const color = y => {
+          tinta.drawImage(v, 0, y, 8, 8, 0, 0, 2, 2);
+          const d = tinta.getImageData(0, 0, 1, 1).data; return "rgb(" + d[0] + "," + d[1] + "," + d[2] + ")";
+        };
+        pin.style.setProperty("--scrolly-fondo", "linear-gradient(" + color(0) + " 50%," + color(Math.max(0, v.videoHeight - 8)) + " 50%)");
+      } catch (e) {}
+    };
+    v.addEventListener("seeked", fondo); v.addEventListener("loadeddata", fondo);
+    let meta = 0, actual = 0, andando = false;
+    const paso = () => {
+      actual += (meta - actual) * 0.18;
+      if (Math.abs(meta - actual) < 0.02) actual = meta;
+      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - actual) > 0.03) v.currentTime = actual;
+      if (actual !== meta || v.seeking) requestAnimationFrame(paso); else andando = false;
+    };
+    scrolly.medir = () => {
+      if (vistaActual !== "partners") return;
+      const r = sec.getBoundingClientRect(), largo = sec.offsetHeight - innerHeight;
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const k = Math.max(0, Math.min(1, -r.top / largo));
+      barra.style.setProperty("--avance", k.toFixed(4));
+      sec.classList.toggle("avanzo", k > 0.02);
+      meta = k * Math.max(0, (v.duration || 47.5) - 0.1);
+      if (!andando) { andando = true; requestAnimationFrame(paso); }
+    };
+    window.addEventListener("scroll", scrolly.medir, { passive: true });
+    window.addEventListener("resize", () => { cargar(); scrolly.medir(); });
+    v.addEventListener("loadedmetadata", scrolly.medir);
+    ["touchend", "click"].forEach(ev => window.addEventListener(ev, () => {
+      if (vistaActual === "partners" && v.readyState < 2) { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); }
+    }, { passive: true }));
+    cargar(); scrolly.medir();
   }
 
   /* ---------- Números de Pablo: cuentan desde cero cuando entran en pantalla ---------- */
