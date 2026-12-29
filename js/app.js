@@ -230,69 +230,69 @@
     if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
   }
 
-  /* ---------- Partners: la audiencia en datos. El video avanza con el scroll ---------- */
+  /* ---------- Partners: recorrido sobre el episodio. Cada tramo de scroll es un capítulo; el video reproduce el tramo que le toca ---------- */
   function scrolly() {
     const sec = $("#audiencia"), v = $("#scrollyVideo");
     if (!sec || !v) return;
     if (scrolly.listo) { scrolly.medir(); return; }
     if (vistaActual !== "partners") return;
     scrolly.listo = true;
-    const pin = v.parentElement, barra = $(".scrolly-barra span", sec);
-    /* pantalla vertical: versión celular; horizontal: versión de compu */
-    const vertical = () => innerHeight > innerWidth;
-    let esVertical = null;
+    const pin = $(".scrolly-pin", sec), barra = $(".scrolly-barra span", sec), caps = $$(".tour-cap", sec);
+    /* dónde empieza cada tramo dentro del video, en segundos */
+    const SEG = [0, 6, 11.5, 17.5, 23.5, 29.5, 35.5, 43.5, 49.5, 55.8];
+    let cap = -1, cerca = false, pedido = false, andando = false;
+    const contar = el => {
+      const hasta = Number(el.dataset.hasta), dec = Number(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+      const txt = n => n.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      const paso = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = txt(hasta * e); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    };
+    const tocar = () => {
+      if (cerca && vistaActual === "partners" && v.getAttribute("src")) { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
+      else v.pause();
+    };
+    const saltar = () => { if (v.readyState >= 1 && cap >= 0) { try { v.currentTime = SEG[cap] + 0.02; } catch (e) {} } };
+    const poner = i => {
+      if (i === cap) return;
+      cap = i; pin.dataset.cap = i; pin.dataset.tipo = i < 4 ? "dato" : "formato";
+      caps.forEach((c, n) => c.classList.toggle("activa", n === i));
+      $$(".tour-num", caps[i]).forEach(contar);
+      saltar(); tocar();
+    };
+    /* el tramo se repite mientras el capítulo está en pantalla */
+    const vigilar = () => {
+      if (!cerca) { andando = false; return; }
+      if (cap >= 0 && v.readyState >= 1 && !v.seeking && (v.currentTime >= SEG[cap + 1] - 0.08 || v.currentTime < SEG[cap] - 0.3)) saltar();
+      requestAnimationFrame(vigilar);
+    };
+    v.addEventListener("ended", () => { saltar(); tocar(); });
+    v.addEventListener("loadedmetadata", () => { saltar(); tocar(); });
     const cargar = () => {
-      if (esVertical === vertical()) return;
-      esVertical = vertical();
-      const nombre = esVertical ? "auspiciantes-cel" : "auspiciantes-pc";
-      v.poster = "assets/img/" + nombre + ".webp";
-      /* se baja entero antes de usarlo: así saltar de cuadro es instantáneo y no depende de la red */
-      const pedido = esVertical;
-      fetch("assets/" + nombre + ".mp4").then(r => r.blob()).then(b => {
-        if (pedido !== esVertical) return;
-        v.src = URL.createObjectURL(b);
-        v.load();
-        /* en iPhone el video recién acepta moverse a un cuadro después de un play; se pausa enseguida */
-        const p = v.play(); if (p) p.then(() => { v.pause(); scrolly.medir(); }).catch(() => {});
-      }).catch(() => { v.src = "assets/" + nombre + ".mp4"; });
-    };
-    /* el fondo copia el color del borde del video, así no se ven franjas a los costados */
-    const lienzo = document.createElement("canvas"); lienzo.width = lienzo.height = 2;
-    const tinta = lienzo.getContext("2d", { willReadFrequently: true });
-    const fondo = () => {
-      try {
-        const color = y => {
-          tinta.drawImage(v, 0, y, 8, 8, 0, 0, 2, 2);
-          const d = tinta.getImageData(0, 0, 1, 1).data; return "rgb(" + d[0] + "," + d[1] + "," + d[2] + ")";
-        };
-        pin.style.setProperty("--scrolly-fondo", "linear-gradient(" + color(0) + " 50%," + color(Math.max(0, v.videoHeight - 8)) + " 50%)");
-      } catch (e) {}
-    };
-    v.addEventListener("seeked", fondo); v.addEventListener("loadeddata", fondo);
-    let meta = 0, actual = 0, andando = false;
-    const paso = () => {
-      actual += (meta - actual) * 0.18;
-      if (Math.abs(meta - actual) < 0.02) actual = meta;
-      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - actual) > 0.03) v.currentTime = actual;
-      if (actual !== meta || v.seeking) requestAnimationFrame(paso); else andando = false;
+      /* se baja entero: así el cambio de tramo es inmediato */
+      fetch("assets/partners-recorrido.mp4").then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); })
+        .catch(() => { v.src = "assets/partners-recorrido.mp4"; v.load(); });
     };
     scrolly.medir = () => {
-      if (vistaActual !== "partners") return;
+      if (vistaActual !== "partners") { v.pause(); return; }
       const r = sec.getBoundingClientRect(), largo = sec.offsetHeight - innerHeight;
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
       const k = Math.max(0, Math.min(1, -r.top / largo));
       barra.style.setProperty("--avance", k.toFixed(4));
       sec.classList.toggle("avanzo", k > 0.02);
-      meta = k * Math.max(0, (v.duration || 47.5) - 0.1);
-      if (!andando) { andando = true; requestAnimationFrame(paso); }
+      poner(Math.min(caps.length - 1, Math.floor(k * caps.length)));
     };
     window.addEventListener("scroll", scrolly.medir, { passive: true });
-    window.addEventListener("resize", () => { cargar(); scrolly.medir(); });
-    v.addEventListener("loadedmetadata", scrolly.medir);
-    ["touchend", "click"].forEach(ev => window.addEventListener(ev, () => {
-      if (vistaActual === "partners" && v.readyState < 2) { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); }
-    }, { passive: true }));
-    cargar(); scrolly.medir();
+    window.addEventListener("resize", scrolly.medir);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => {
+        cerca = es[0].isIntersecting;
+        if (cerca && !pedido) { pedido = true; cargar(); }
+        tocar();
+        if (cerca && !andando) { andando = true; requestAnimationFrame(vigilar); }
+      }, { rootMargin: "60% 0px" }).observe(sec);
+    } else { cerca = true; pedido = true; cargar(); andando = true; requestAnimationFrame(vigilar); }
+    ["touchend", "click"].forEach(ev => window.addEventListener(ev, () => { if (v.paused) tocar(); }, { passive: true }));
+    scrolly.medir();
   }
 
   /* ---------- Números de Pablo: cuentan desde cero cuando entran en pantalla ---------- */

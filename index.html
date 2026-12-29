@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/hero-flor.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=6" />
-  <link rel="stylesheet" href="css/reencontrarse.css?v=27" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=28" />
 
   <script type="application/ld+json">
   {
@@ -191,25 +191,84 @@
 
 
 
-    <!-- ============ LA AUDIENCIA EN DATOS: el video avanza con el scroll ============ -->
-    <section class="scrolly" id="audiencia" aria-label="La audiencia de Reencontrarse en datos">
-      <div class="scrolly-pin">
-        <video id="scrollyVideo" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
-        <p class="scrolly-pista" aria-hidden="true">Deslizá para ver los datos</p>
+    <!-- ============ RECORRIDO: la audiencia en datos y cómo aparece la marca, sobre el episodio ============ -->
+    <section class="scrolly" id="audiencia" aria-label="La audiencia de Reencontrarse y cómo aparece tu marca">
+      <div class="scrolly-pin" data-cap="0" data-tipo="dato">
+        <div class="tour-stage" aria-hidden="true">
+          <video id="scrollyVideo" muted playsinline disablepictureinpicture preload="none" poster="assets/img/partners-recorrido.webp" tabindex="-1"></video>
+          <div class="tour-zocalos">
+            <img src="assets/img/zocalo-creadores.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/zocalo-cursos.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/img/zocalo-whatsapp.webp" alt="" loading="lazy" decoding="async">
+          </div>
+          <span class="tour-qr"></span>
+          <div class="tour-reels">
+            <figure><img src="assets/img/reel-1.webp" alt="" loading="lazy" decoding="async"><figcaption>Reel</figcaption></figure>
+            <figure><img src="assets/img/reel-2.webp" alt="" loading="lazy" decoding="async"><figcaption>Short</figcaption></figure>
+            <figure><img src="assets/img/reel-3.webp" alt="" loading="lazy" decoding="async"><figcaption>Reel</figcaption></figure>
+          </div>
+        </div>
+        <div class="tour-velo" aria-hidden="true"></div>
+        <div class="tour-caps">
+          <article class="tour-cap activa">
+            <p class="tour-kicker">La audiencia · Instagram, 7 días</p>
+            <p class="tour-grande"><span class="tour-num" data-hasta="414808">414.808</span></p>
+            <p class="tour-linea">cuentas nos vieron en 7 días</p>
+            <p class="tour-nota">Mirá quiénes nos siguen y fijate si es tu clienta.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">La audiencia · Instagram, 7 días</p>
+            <p class="tour-grande"><span class="tour-num" data-hasta="696876">696.876</span></p>
+            <p class="tour-linea">visualizaciones</p>
+            <p class="tour-nota">El <strong>98%</strong> vino de gente que todavía no nos seguía.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">La audiencia · Instagram, 7 días</p>
+            <h3 class="tour-titulo">No solo miran.</h3>
+            <ul class="tour-lista">
+              <li><strong><span class="tour-num" data-hasta="35">35</span> mil</strong> interacciones</li>
+              <li><strong><span class="tour-num" data-hasta="5">5</span> mil</strong> visitas al perfil</li>
+              <li><strong><span class="tour-num" data-hasta="298">298</span></strong> toques en el enlace</li>
+            </ul>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">La audiencia · Quiénes son</p>
+            <ul class="tour-lista">
+              <li><strong>+<span class="tour-num" data-hasta="2122">2.122</span></strong> seguidores netos en una semana</li>
+              <li><strong><span class="tour-num" data-hasta="92.7" data-dec="1">92,7</span>%</strong> son mujeres</li>
+              <li><strong>8 de cada 10</strong> tienen entre 35 y 64 años</li>
+              <li><strong><span class="tour-num" data-hasta="82.5" data-dec="1">82,5</span>%</strong> está en Argentina</li>
+            </ul>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">Zócalo en el episodio</h3>
+            <p class="tour-nota">Una placa con tu marca y una línea, en un momento del episodio. Estos son zócalos que ya salieron al aire.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">Producto en la mesa</h3>
+            <p class="tour-nota">Tu producto en la mesa o en los estantes del estudio, con planos de cerca durante la charla.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">QR a una landing</h3>
+            <p class="tour-nota">Un QR en pantalla con el llamado a la acción de tu marca. Así salió con Lawen, marca aliada.</p>
+            <a class="tour-link" href="https://www.lawenciencia.com/podcast/" target="_blank" rel="noopener" data-evento="ver_landing_cliente">Mirá las landings que les armamos a nuestros clientes <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">Paquete de reels</h3>
+            <p class="tour-nota">De un capítulo salen shorts y reels. Se publican en colaboración, etiquetando las dos cuentas: la de Pablo y la de tu marca.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">Presenta el programa</h3>
+            <p class="tour-nota">La marca que auspicia todo el programa: abre y cierra cada episodio.</p>
+          </article>
+        </div>
+        <p class="scrolly-pista" aria-hidden="true">Deslizá para seguir</p>
         <div class="scrolly-barra" aria-hidden="true"><span></span></div>
-      </div>
-      <div class="solo-lector">
-        <p>La audiencia de Reencontrarse en Instagram, muestra de 7 días:</p>
-        <ul>
-          <li>414.808 cuentas nos vieron en 7 días.</li>
-          <li>696.876 visualizaciones: 692 mil en reels y 5 mil en historias. El 98% vino de gente que todavía no nos seguía.</li>
-          <li>35 mil interacciones, 5 mil visitas al perfil y 298 toques en el enlace.</li>
-          <li>2.122 seguidores netos en una semana.</li>
-          <li>El 92,7% de quienes nos siguen son mujeres.</li>
-          <li>8 de cada 10 seguidores tienen entre 35 y 64 años: 23% de 35 a 44, 32,7% de 45 a 54 y 24,6% de 55 a 64.</li>
-          <li>82,5% está en Argentina. Uruguay 5,6%, España 2%, Chile 1,7%, Venezuela 1,5%. El 99,4% habla español.</li>
-          <li>Eligen qué comen, qué hacen y qué piensan. Si tu marca acompaña esa vida, este es tu lugar.</li>
-        </ul>
       </div>
     </section>
 
@@ -218,11 +277,10 @@
       <ul class="partners-list formats">
         <li class="partner"><div><h3>Canje de catering</h3><p>Descripción de YouTube y Spotify • Historias de Instagram</p></div><span class="partner-idx">01</span><p class="partner-detail">Comida para la jornada de grabación, agradecimiento en la descripción e historias.</p></li>
         <li class="partner"><div><h3>Zócalo en el episodio</h3><p>Video completo • Clips</p></div><span class="partner-idx">02</span><p class="partner-detail">Placa con la marca y una línea, en un momento del episodio.</p></li>
-        <li class="partner"><div><h3>Mención de Pablo</h3><p>Video • Audio • Clips</p></div><span class="partner-idx">03</span><p class="partner-detail">Pablo cuenta el producto con sus palabras, 20 a 30 segundos.</p></li>
-        <li class="partner"><div><h3>Producto en la mesa</h3><p>Video completo</p></div><span class="partner-idx">04</span><p class="partner-detail">El producto a la vista durante el episodio, sin mención.</p></li>
-        <li class="partner"><div><h3>QR a una landing de la marca</h3><p>Video completo</p></div><span class="partner-idx">05</span><p class="partner-detail">Un QR en pantalla que lleva a una página de la marca con contenido del episodio y un cupón del podcast.</p></li>
-        <li class="partner"><div><h3>Paquete de reels</h3><p>Instagram • Shorts</p></div><span class="partner-idx">06</span><p class="partner-detail">Varios reels hechos del mismo rodaje, para la marca y para las redes de Pablo.</p></li>
-        <li class="partner partner--top"><div><h3>Presenta el programa</h3><p>Todo el programa</p></div><span class="partner-idx">07</span><p class="partner-detail">La marca abre y cierra cada episodio, con todo lo anterior.</p></li>
+        <li class="partner"><div><h3>Producto en la mesa</h3><p>Video completo</p></div><span class="partner-idx">03</span><p class="partner-detail">El producto en la mesa o en los estantes del estudio, con planos de cerca.</p></li>
+        <li class="partner"><div><h3>QR a una landing de la marca</h3><p>Video completo</p></div><span class="partner-idx">04</span><p class="partner-detail">Un QR en pantalla con el llamado a la acción de la marca, que lleva a una página con contenido del episodio y un cupón del podcast.</p></li>
+        <li class="partner"><div><h3>Paquete de reels</h3><p>Instagram • Shorts</p></div><span class="partner-idx">05</span><p class="partner-detail">De un capítulo salen shorts y reels, para publicar en colaboración etiquetando las dos cuentas.</p></li>
+        <li class="partner partner--top"><div><h3>Presenta el programa</h3><p>Todo el programa</p></div><span class="partner-idx">06</span><p class="partner-detail">La marca que auspicia todo el programa: abre y cierra cada episodio.</p></li>
       </ul>
     </section>
 
@@ -289,7 +347,6 @@
           <div class="checks" data-group="formatos" data-required>
             <label class="check"><input type="checkbox" name="formatos" value="Canje de catering"><span>Canje de catering</span></label>
             <label class="check"><input type="checkbox" name="formatos" value="Zócalo en el episodio"><span>Zócalo en el episodio</span></label>
-            <label class="check"><input type="checkbox" name="formatos" value="Mención de Pablo"><span>Mención de Pablo</span></label>
             <label class="check"><input type="checkbox" name="formatos" value="Producto en la mesa"><span>Producto en la mesa</span></label>
             <label class="check"><input type="checkbox" name="formatos" value="QR a una landing de la marca"><span>QR a una landing</span></label>
             <label class="check"><input type="checkbox" name="formatos" value="Paquete de reels"><span>Paquete de reels</span></label>
@@ -586,7 +643,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="js/config.js?v=3"></script>
   <script src="js/main.js?v=7"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/app.js?v=15"></script>
   <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
 </body>
 </html>
