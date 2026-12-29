@@ -153,33 +153,45 @@
       bv.play().catch(() => {});
     } else bv.pause();
   }
-  /* Si el celular frenó el arranque automático (ahorro de batería), arranca con el primer toque */
-  ["touchstart", "pointerdown", "scroll"].forEach(ev => window.addEventListener(ev, videoBts, { once: true, passive: true }));
+  /* Si el celular frenó el arranque automático (ahorro de batería), arranca con el primer toque.
+     En iPhone solo cuentan como gesto el toque y el click, no el deslizar. */
+  ["touchend", "click", "scroll"].forEach(ev => window.addEventListener(ev, () => {
+    const bv = $("#btsVideo"); if (bv && bv.paused) videoBts();
+  }, { passive: true }));
 
-  /* Celular: al inclinar el teléfono el video se desplaza hacia ese lado */
+  /* Celular: al inclinar el teléfono el video se desplaza hacia ese lado.
+     El video es más ancho que la pantalla; se mueve con transform (fluido también en Safari). */
   (function inclinar() {
-    const bv = $("#btsVideo");
+    const bv = $("#btsVideo"), boton = $("#btsMover");
     if (!bv || calmo || !matchMedia("(max-width: 760px)").matches || !("DeviceOrientationEvent" in window)) return;
-    let meta = 50, actual = 50, metaY = 50, actualY = 50, andando = false;
+    let meta = 0, actual = 0, andando = false, recibe = false;
+    const rango = () => Math.max(0, (bv.offsetWidth - bv.parentElement.offsetWidth) / 2);
     const paso = () => {
-      actual += (meta - actual) * 0.08; actualY += (metaY - actualY) * 0.08;
-      bv.style.objectPosition = actual.toFixed(2) + "% " + actualY.toFixed(2) + "%";
-      if (Math.abs(meta - actual) > 0.05 || Math.abs(metaY - actualY) > 0.05) requestAnimationFrame(paso); else andando = false;
+      actual += (meta - actual) * 0.1;
+      bv.style.setProperty("--px", (-actual * rango()).toFixed(1) + "px");
+      if (Math.abs(meta - actual) > 0.002) requestAnimationFrame(paso); else andando = false;
     };
-    let base = null;
     const giro = e => {
-      if (e.gamma == null || vistaActual !== "partners") return;
-      if (base === null) base = e.beta || 0;
-      const lado = Math.max(-1, Math.min(1, e.gamma / 25));          // izquierda / derecha
-      const alto = Math.max(-1, Math.min(1, ((e.beta || 0) - base) / 25));  // adelante / atrás
-      meta = 50 + lado * 48; metaY = 50 + alto * 40;
+      if (e.gamma == null) return;
+      recibe = true; if (boton) boton.hidden = true;
+      if (vistaActual !== "partners") return;
+      meta = Math.max(-1, Math.min(1, e.gamma / 22));   // inclinar a la derecha muestra el lado derecho
       if (!andando) { andando = true; requestAnimationFrame(paso); }
     };
     window.addEventListener("deviceorientation", giro);
     const DOE = window.DeviceOrientationEvent;
-    if (typeof DOE.requestPermission === "function") {
-      /* iPhone: pide permiso de movimiento con el primer toque en la página */
-      window.addEventListener("touchend", () => { DOE.requestPermission().catch(() => {}); }, { once: true });
+    if (typeof DOE.requestPermission === "function" && boton) {
+      /* iPhone: el permiso de movimiento solo se puede pedir con un toque, así que se ofrece un botón */
+      setTimeout(() => { if (!recibe) boton.hidden = false; }, 900);
+      boton.addEventListener("click", () => {
+        DOE.requestPermission().then(r => {
+          boton.hidden = true;
+          if (r !== "granted") return;
+          window.removeEventListener("deviceorientation", giro);
+          window.addEventListener("deviceorientation", giro);
+        }).catch(() => { boton.hidden = true; });
+        videoBts();
+      });
     }
   })();
 

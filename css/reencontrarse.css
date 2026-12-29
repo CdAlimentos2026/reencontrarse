@@ -404,3 +404,25 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     background: linear-gradient(180deg, rgba(18,12,7,0.8) 0, rgba(18,12,7,0.15) 120px, rgba(18,12,7,0.2) 55%, #120C07 100%);
   }
 }
+
+/* Carrusel: La Rosa abre la fila, más grande y con la foto sin filtro para que se vea bien clara */
+.marquee-row { align-items: flex-end; }
+.marquee-row figure.marquee-destacada { width: clamp(236px, 27vw, 390px); }
+.marquee .marquee-destacada img { filter: none; }
+.marquee-destacada .zocalo { font-size: clamp(0.84rem, 1.05vw, 1rem); }
+
+/* Celular: el video es más ancho que la pantalla para poder moverlo al inclinar el teléfono */
+@media (max-width: 760px) {
+  .bts-media video {
+    position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; aspect-ratio: 16 / 9;
+    object-fit: cover; transform: translate3d(calc(-50% + var(--px, 0px)), 0, 0); will-change: transform;
+  }
+}
+.bts-mover {
+  position: absolute; z-index: 3; left: var(--borde); top: 128px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  background: rgba(18,12,7,0.72); border: 1px solid var(--gold); color: var(--bone);
+  font: 600 0.85rem/1 Montserrat, system-ui, sans-serif;
+}
+.bts-mover svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; }
+.bts-mover[hidden] { display: none; }
