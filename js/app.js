@@ -54,7 +54,7 @@
       a.dataset.listo = "1";
       const k = a.dataset.link, url = LINKS[k];
       if (url) {
-        a.href = url;
+        a.href = url + (a.dataset.asunto && /^mailto:/.test(url) ? (url.includes("?") ? "&" : "?") + "subject=" + encodeURIComponent(a.dataset.asunto) : "");
         if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
       } else {
         a.href = "#"; a.classList.add("pend");
