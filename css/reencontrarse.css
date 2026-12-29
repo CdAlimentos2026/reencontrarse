@@ -357,9 +357,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   background: var(--gold); margin-bottom: 7px;
 }
 
-/* El carrusel se corre hasta 160px con el scroll: este margen evita que la primera foto salga de pantalla */
-.marquee-row { padding-left: calc(160px + clamp(14px, 2vw, 24px)); }
-
 /* Hero de Partners: video "detrás de escena" de fondo con marca REC */
 .page-hero--bts {
   --borde: max(var(--pad-x), calc((100% - 1240px) / 2 + var(--pad-x)));
@@ -394,4 +391,16 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   .rec-dot { animation: none; }
   .bts-pause { display: grid; place-items: center; }
+}
+
+/* Carrusel: margen chico a la izquierda, igual al de la página */
+.marquee-row { padding-left: var(--pad-x); }
+
+/* Celular: el video ocupa la parte de arriba con una toma más abierta y se funde con el fondo */
+@media (max-width: 760px) {
+  .bts-media { bottom: auto; height: min(96vw, 62svh); }
+  .bts-media video { object-position: 50% 50%; }
+  .bts-media::after {
+    background: linear-gradient(180deg, rgba(18,12,7,0.8) 0, rgba(18,12,7,0.15) 120px, rgba(18,12,7,0.2) 55%, #120C07 100%);
+  }
 }

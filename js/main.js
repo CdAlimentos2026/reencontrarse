@@ -126,13 +126,20 @@
 
   /* ----- Image marquee: rows drift opposite ways, ghost slides ----- */
   document.querySelectorAll(".marquee-row").forEach(function (row) {
+    /* Reencontrarse: las filas se corren poco y nunca dejan hueco a la izquierda.
+       dir 1 llega a 0 (la primera foto termina entera); dir -1 sale de 0. */
     var dir = Number(row.dataset.dir) || 1;
+    var corre = function () {
+      var d = Math.min(120, Math.max(40, window.innerWidth * 0.08));
+      /* la fila que trae la primera foto solo se corre lo que mide su margen: esa foto nunca se corta */
+      return dir > 0 ? Math.min(d, parseFloat(getComputedStyle(row).paddingLeft) || 0) : d;
+    };
     gsap.fromTo(row,
-      { x: dir * -160 },
+      { x: function () { return dir > 0 ? -corre() : 0; } },
       {
-        x: dir * 160,
+        x: function () { return dir > 0 ? 0 : -corre(); },
         ease: "none",
-        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1 }
+        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1.2, invalidateOnRefresh: true }
       });
   });
   gsap.fromTo(".marquee-ghost",

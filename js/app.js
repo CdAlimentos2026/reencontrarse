@@ -147,12 +147,42 @@
     const quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
     bb.textContent = quieto ? "▶" : "❚❚"; bb.setAttribute("aria-pressed", quieto);
     bb.setAttribute("aria-label", quieto ? "Reproducir el video" : "Pausar el video");
-    const ahorro = navigator.connection && navigator.connection.saveData && !bv.dataset.pausado;
-    if (vistaActual === "partners" && !quieto && !ahorro) {
+    if (vistaActual === "partners" && !quieto) {
+      bv.muted = true; bv.defaultMuted = true;           // sin audio: así los celulares lo dejan arrancar solo
       if (!bv.getAttribute("src")) bv.src = "assets/partners-bts.mp4";
       bv.play().catch(() => {});
     } else bv.pause();
   }
+  /* Si el celular frenó el arranque automático (ahorro de batería), arranca con el primer toque */
+  ["touchstart", "pointerdown", "scroll"].forEach(ev => window.addEventListener(ev, videoBts, { once: true, passive: true }));
+
+  /* Celular: al inclinar el teléfono el video se desplaza hacia ese lado */
+  (function inclinar() {
+    const bv = $("#btsVideo");
+    if (!bv || calmo || !matchMedia("(max-width: 760px)").matches || !("DeviceOrientationEvent" in window)) return;
+    let meta = 50, actual = 50, metaY = 50, actualY = 50, andando = false;
+    const paso = () => {
+      actual += (meta - actual) * 0.08; actualY += (metaY - actualY) * 0.08;
+      bv.style.objectPosition = actual.toFixed(2) + "% " + actualY.toFixed(2) + "%";
+      if (Math.abs(meta - actual) > 0.05 || Math.abs(metaY - actualY) > 0.05) requestAnimationFrame(paso); else andando = false;
+    };
+    let base = null;
+    const giro = e => {
+      if (e.gamma == null || vistaActual !== "partners") return;
+      if (base === null) base = e.beta || 0;
+      const lado = Math.max(-1, Math.min(1, e.gamma / 25));          // izquierda / derecha
+      const alto = Math.max(-1, Math.min(1, ((e.beta || 0) - base) / 25));  // adelante / atrás
+      meta = 50 + lado * 48; metaY = 50 + alto * 40;
+      if (!andando) { andando = true; requestAnimationFrame(paso); }
+    };
+    window.addEventListener("deviceorientation", giro);
+    const DOE = window.DeviceOrientationEvent;
+    if (typeof DOE.requestPermission === "function") {
+      /* iPhone: pide permiso de movimiento con el primer toque en la página */
+      window.addEventListener("touchend", () => { DOE.requestPermission().catch(() => {}); }, { once: true });
+    }
+  })();
+
   $("#btsPause").addEventListener("click", () => {
     const bv = $("#btsVideo"), quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
     bv.dataset.pausado = quieto ? "0" : "1"; videoBts();
