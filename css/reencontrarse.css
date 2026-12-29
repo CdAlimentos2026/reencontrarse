@@ -340,3 +340,19 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* Pestañas ocultas (claves en js/config.js) */
 [data-privado][hidden], .header-tabs[hidden], .menu-btn[hidden] { display: none; }
+
+/* Zócalo con el nombre en cada foto del carrusel de Partners */
+.marquee-row figure { position: relative; }
+.marquee-row .zocalo {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 34px 14px 12px;
+  background: linear-gradient(to top, rgba(18,12,7,0.88) 0, rgba(18,12,7,0.55) 60%, rgba(18,12,7,0) 100%);
+  color: #F2EBDD;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+  font-weight: 600; letter-spacing: 0.04em; line-height: 1.3;
+}
+.marquee-row .zocalo::before {
+  content: ""; display: block; width: 22px; height: 2px;
+  background: var(--gold); margin-bottom: 7px;
+}
