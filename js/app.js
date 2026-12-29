@@ -295,6 +295,20 @@
     scrolly.medir();
   }
 
+  /* ---------- Landing de un cliente: se abre en una ventana, sin salir de la página ---------- */
+  (function () {
+    const btn = $("#verLanding"), pop = $("#landingPop");
+    if (!btn || !pop) return;
+    const marco = $("iframe", pop);
+    btn.addEventListener("click", () => {
+      if (!pop.showModal) { window.open(btn.dataset.url, "_blank", "noopener"); return; }
+      if (!marco.getAttribute("src")) marco.src = btn.dataset.url;
+      pop.showModal();
+    });
+    $("#landingCerrar").addEventListener("click", () => pop.close());
+    pop.addEventListener("click", e => { if (e.target === pop) pop.close(); });
+  })();
+
   /* ---------- Números de Pablo: cuentan desde cero cuando entran en pantalla ---------- */
   if ("IntersectionObserver" in window) {
     const contar = lista => {

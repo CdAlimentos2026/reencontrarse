@@ -447,7 +447,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .tour-lista { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
 .tour-lista li { font: 500 clamp(0.98rem, 1.4vw, 1.2rem)/1.3 Montserrat, system-ui, sans-serif; color: rgba(242,235,221,0.86); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .tour-lista strong { font: 800 clamp(1.7rem, 3.4vw, 2.9rem)/1 Montserrat, system-ui, sans-serif; color: var(--bone); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tour-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 13px 20px; border-radius: 999px; background: var(--gold); color: var(--ink);
+.tour-link { border: 0; cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 13px 20px; border-radius: 999px; background: var(--gold); color: var(--ink);
   font: 700 0.9rem/1.2 Montserrat, system-ui, sans-serif; text-decoration: none; }
 .tour-link span { display: inline-block; animation: tourFlecha 1.2s ease-in-out infinite; }
 @keyframes tourFlecha { 50% { transform: translateX(6px); } }
@@ -495,7 +495,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   background: rgba(18,12,7,0.72); color: var(--bone); font: 600 0.78rem/1 Montserrat, system-ui, sans-serif; letter-spacing: 0.06em;
   white-space: nowrap; transition: opacity 0.4s; pointer-events: none;
 }
-.scrolly.avanzo .scrolly-pista { opacity: 0; }
+.scrolly-pista { top: 84px; bottom: auto; z-index: 2; border: 1px solid rgba(194,145,74,0.6); }
+.scrolly-pista span { display: inline-block; margin-left: 6px; color: var(--gold); animation: tourBaja 1.1s ease-in-out infinite; }
+@keyframes tourBaja { 50% { transform: translateY(5px); } }
 .scrolly-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(242,235,221,0.12); }
 .scrolly-barra span { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: left; transform: scaleX(var(--avance, 0)); }
 
@@ -519,5 +521,14 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .tour-grande { font-size: clamp(3rem, 17vw, 5.4rem); }
   .tour-nota { margin-top: 12px; }
   .tour-lista { margin-top: 14px; gap: 10px; }
+  .scrolly-pista { top: auto; bottom: 28px; font-size: 0.72rem; }
   .tour-reels { right: 50%; transform: translate(50%, -50%); height: 86%; gap: 3cqw; }
 }
+
+/* Ventana con la landing de un cliente, sin salir de la página */
+.landing-pop { width: min(1100px, 94vw); height: min(88vh, 88svh); max-width: none; max-height: none; padding: 0; border: 1px solid rgba(194,145,74,0.6); border-radius: 14px; overflow: hidden; background: #0B0A08; color: var(--bone); }
+.landing-pop[open] { display: flex; flex-direction: column; }
+.landing-pop::backdrop { background: rgba(11,10,8,0.82); }
+.landing-pop-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font: 600 0.8rem/1.2 Montserrat, system-ui, sans-serif; letter-spacing: 0.04em; }
+.landing-pop-barra button { border: 0; border-radius: 999px; padding: 9px 16px; background: var(--gold); color: var(--ink); font: 700 0.8rem/1 Montserrat, system-ui, sans-serif; cursor: pointer; }
+.landing-pop iframe { flex: 1; width: 100%; border: 0; background: #fff; }

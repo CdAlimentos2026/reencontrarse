@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/hero-flor.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=6" />
-  <link rel="stylesheet" href="css/reencontrarse.css?v=28" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=29" />
 
   <script type="application/ld+json">
   {
@@ -254,7 +254,7 @@
             <p class="tour-kicker">Cómo aparece tu marca</p>
             <h3 class="tour-titulo">QR a una landing</h3>
             <p class="tour-nota">Un QR en pantalla con el llamado a la acción de tu marca. Así salió con Lawen, marca aliada.</p>
-            <a class="tour-link" href="https://www.lawenciencia.com/podcast/" target="_blank" rel="noopener" data-evento="ver_landing_cliente">Mirá las landings que les armamos a nuestros clientes <span aria-hidden="true">→</span></a>
+            <button class="tour-link" type="button" id="verLanding" data-url="https://www.lawenciencia.com/podcast/">Mirá las landings que les armamos a nuestros clientes <span aria-hidden="true">→</span></button>
           </article>
           <article class="tour-cap">
             <p class="tour-kicker">Cómo aparece tu marca</p>
@@ -267,10 +267,15 @@
             <p class="tour-nota">La marca que auspicia todo el programa: abre y cierra cada episodio.</p>
           </article>
         </div>
-        <p class="scrolly-pista" aria-hidden="true">Deslizá para seguir</p>
+        <p class="scrolly-pista" aria-hidden="true">Deslizá hacia abajo para ver todas las opciones <span>↓</span></p>
         <div class="scrolly-barra" aria-hidden="true"><span></span></div>
       </div>
     </section>
+
+    <dialog class="landing-pop" id="landingPop" aria-label="Landing que armamos para Lawen, marca aliada">
+      <div class="landing-pop-barra"><span>Landing de Lawen, marca aliada</span><button type="button" id="landingCerrar" aria-label="Cerrar">Cerrar ✕</button></div>
+      <iframe title="Landing de Lawen para el podcast" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </dialog>
 
     <section class="partners" aria-label="Los formatos">
       <p class="section-label">— Para auspiciar<br>Te contamos algunas de las posibilidades</p>
@@ -643,7 +648,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="js/config.js?v=3"></script>
   <script src="js/main.js?v=7"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/app.js?v=16"></script>
   <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
 </body>
 </html>
