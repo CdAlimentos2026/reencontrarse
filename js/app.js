@@ -312,6 +312,17 @@
     scrolly.medir();
   }
 
+  /* ---------- Pie: telón fijo si entra en la pantalla; si no, pie común ---------- */
+  (function () {
+    const pie = $(".site-footer"); if (!pie) return;
+    const medir = () => {
+      const raiz = document.documentElement;
+      raiz.classList.remove("pie-alto");
+      raiz.classList.toggle("pie-alto", pie.scrollHeight > innerHeight + 2);
+    };
+    medir(); window.addEventListener("resize", medir); window.addEventListener("load", medir);
+  })();
+
   /* ---------- Landing de un cliente: se abre en una ventana, sin salir de la página ---------- */
   (function () {
     const btn = $("#verLanding"), pop = $("#landingPop");

@@ -247,13 +247,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .footer-credit a { text-decoration: underline; }
 .footer-aviso { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 0.9rem; text-align: center; }
 .btn-dark:hover { background: var(--g3); color: var(--bone); }
-@media (max-width: 760px) {
-  /* En celular el pie es más alto que la pantalla: deja de ser fijo para que se pueda leer entero */
-  .site-footer { position: relative; min-height: 0; padding-top: 96px; }
-  .site-main { margin-bottom: 0; border-radius: 0; box-shadow: none; }
-  .footer-pages ul { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
-  .footer-pages a { flex-wrap: wrap; gap: 4px; }
-  .footer-grid { margin-top: 40px; gap: 24px; }
 }
 
 
@@ -567,3 +560,28 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .tel-fila { display: grid; grid-template-columns: minmax(150px, 40%) 1fr; gap: 12px; align-items: end; }
 .tel-fila .err { grid-column: 1 / -1; }
 .tel-fila input::placeholder { color: rgba(242,235,221,0.35); }
+
+/* Pie de página: entra entero en la pantalla y se descubre como un telón, en compu y en celular */
+.site-footer { padding: clamp(84px, 12vh, 120px) var(--pad-x) 28px; }
+.footer-title { font-size: clamp(2.3rem, 7vw, 6rem); }
+.footer-grid { align-items: start; margin-top: clamp(28px, 5vh, 64px); padding-top: 26px; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+.footer-logo { width: 200px; margin: 0; }
+.footer-socials ul { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .site-footer { padding: 84px var(--pad-x) 22px; }
+  .footer-mail { margin-top: 18px; }
+  .footer-grid { grid-template-columns: 0.72fr 1.28fr; gap: 18px 14px; margin-top: 26px; padding-top: 20px; }
+  .footer-socials ul { gap: 8px; flex-wrap: nowrap; }
+  .footer-socials .icon-btn { width: 40px; height: 40px; }
+  .footer-brand .btn-dark { white-space: nowrap; padding-inline: 16px; font-size: 0.85rem; }
+  .footer-grid h3 { margin-bottom: 8px; }
+  .footer-pages ul { grid-template-columns: 1fr; gap: 0; }
+  .footer-credit { margin-top: 10px; font-size: 0.78rem; }
+  .footer-credit--lawen { margin-top: 2px; }
+  .footer-brand { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
+  .footer-logo { width: 128px; }
+}
+/* Si el pie no entra en la pantalla (teléfonos muy bajos), deja de ser fijo para poder leerlo entero */
+.pie-alto .site-footer { position: relative; min-height: 0; }
+.pie-alto .site-main { margin-bottom: 0; border-radius: 0; box-shadow: none; }
