@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Pablo Martín · Todos los links</title>
   <meta name="description" content="El podcast Reencontrarse, la tienda, el canal de WhatsApp y las redes de Pablo Martín, en un solo lugar." />
-  <meta name="theme-color" content="#120C07" />
+  <meta name="theme-color" content="#F9F9F9" />
   <meta property="og:title" content="Pablo Martín · Todos los links" />
   <meta property="og:description" content="El podcast Reencontrarse, la tienda, el canal de WhatsApp y las redes de Pablo Martín." />
   <meta property="og:image" content="../assets/og.jpg" />
   <link rel="icon" href="../assets/logo-192.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink: #120C07; --card: #1d140c; --bone: #F2EBDD; --gold: #C2914A; --brillo: #EFD387; --bronce: #744D20;
@@ -94,6 +94,30 @@
     .entra { opacity: 0; transform: translateY(14px); animation: entra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
     @keyframes entra { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .entra { animation: none; opacity: 1; transform: none; } .nuevo i { animation: none; } }
+  
+    /* Colores de pablomartinchef.com.ar: claro, gris carbón y coral. El bloque del podcast conserva los suyos. */
+    :root { --fondo: #F9F9F9; --carbon: #494949; --coral: #FF9068; --raya: rgba(73, 73, 73, 0.16); }
+    html { background: var(--fondo); }
+    body { color: var(--carbon); font-family: "Roboto", system-ui, sans-serif; background: radial-gradient(120% 50% at 50% -12%, rgba(255, 144, 104, 0.22), transparent 62%), var(--fondo); background-attachment: fixed; }
+    :focus-visible { outline-color: var(--carbon); }
+    .compartir { border-color: var(--raya); background: #fff; color: var(--carbon); }
+    .aviso { background: var(--carbon); color: #fff; }
+    .foto { background: var(--coral); }
+    .foto img { border-color: #fff; }
+    h1 { font-weight: 900; letter-spacing: 0.02em; }
+    .usuario { color: #C9502A; }
+    .bio { color: rgba(73, 73, 73, 0.85); }
+    .frase { font: 700 1.05rem/1.3 "Roboto", system-ui, sans-serif; color: var(--carbon); }
+    .rotulo { color: #C9502A; font-weight: 700; }
+    .link { border-color: var(--raya); background: #fff; box-shadow: 0 1px 2px rgba(73, 73, 73, 0.06); }
+    .link:hover { border-color: var(--coral); background: #fff; }
+    .link .ico { background: var(--carbon); color: #fff; }
+    .link b { font-weight: 700; }
+    .link small { color: rgba(73, 73, 73, 0.72); }
+    .link .flecha { color: var(--coral); }
+    .redes a { border-color: var(--raya); background: #fff; color: var(--carbon); }
+    .redes a:hover { border-color: var(--coral); color: var(--carbon); }
+    .podcast { color: var(--bone); font-family: "Montserrat", system-ui, sans-serif; box-shadow: 0 14px 34px rgba(73, 73, 73, 0.22); }
   </style>
 </head>
 <body>
