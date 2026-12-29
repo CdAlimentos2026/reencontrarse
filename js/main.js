@@ -126,20 +126,19 @@
 
   /* ----- Image marquee: rows drift opposite ways, ghost slides ----- */
   document.querySelectorAll(".marquee-row").forEach(function (row) {
-    /* Reencontrarse: las filas se corren poco y nunca dejan hueco a la izquierda.
-       dir 1 llega a 0 (la primera foto termina entera); dir -1 sale de 0. */
+    /* Reencontrarse: cada fila pasa con su foto del medio por el centro de la pantalla
+       (en la primera fila es La Rosa) y las dos filas se cruzan en sentidos opuestos.
+       En celular recorren más distancia, así se mueven más rápido. Nunca queda hueco a los costados. */
     var dir = Number(row.dataset.dir) || 1;
-    var corre = function () {
-      var d = Math.min(120, Math.max(40, window.innerWidth * 0.08));
-      /* la fila que trae la primera foto solo se corre lo que mide su margen: esa foto nunca se corta */
-      return dir > 0 ? Math.min(d, parseFloat(getComputedStyle(row).paddingLeft) || 0) : d;
-    };
+    var medio = row.children[Math.floor(row.children.length / 2)];
+    var centro = function () { return window.innerWidth / 2 - (medio.offsetLeft + medio.offsetWidth / 2); };
+    var tramo = function () { return window.innerWidth < 761 ? 480 : Math.min(420, window.innerWidth * 0.3); };
     gsap.fromTo(row,
-      { x: function () { return dir > 0 ? -corre() : 0; } },
+      { x: function () { return centro() - dir * tramo() / 2; } },
       {
-        x: function () { return dir > 0 ? 0 : -corre(); },
+        x: function () { return centro() + dir * tramo() / 2; },
         ease: "none",
-        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1.2, invalidateOnRefresh: true }
+        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 0.5, invalidateOnRefresh: true }
       });
   });
   gsap.fromTo(".marquee-ghost",

@@ -406,10 +406,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 
 /* Carrusel: La Rosa abre la fila, más grande y con la foto sin filtro para que se vea bien clara */
-.marquee-row { align-items: flex-end; }
-.marquee-row figure.marquee-destacada { width: clamp(236px, 27vw, 390px); }
 .marquee .marquee-destacada img { filter: none; }
-.marquee-destacada .zocalo { font-size: clamp(0.84rem, 1.05vw, 1rem); }
 
 /* Celular: el video es más ancho que la pantalla para poder moverlo al inclinar el teléfono */
 @media (max-width: 760px) {

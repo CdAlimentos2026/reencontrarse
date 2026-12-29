@@ -179,6 +179,15 @@
       if (!andando) { andando = true; requestAnimationFrame(paso); }
     };
     window.addEventListener("deviceorientation", giro);
+    /* También se puede arrastrar el video con el dedo hacia los costados (no necesita permisos) */
+    const zona = bv.closest(".page-hero"); let x0 = null, meta0 = 0;
+    zona.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; meta0 = meta; }, { passive: true });
+    zona.addEventListener("touchmove", e => {
+      if (x0 === null || !rango()) return;
+      meta = Math.max(-1, Math.min(1, meta0 - (e.touches[0].clientX - x0) / rango()));
+      if (!andando) { andando = true; requestAnimationFrame(paso); }
+    }, { passive: true });
+    zona.addEventListener("touchend", () => { x0 = null; }, { passive: true });
     const DOE = window.DeviceOrientationEvent;
     if (typeof DOE.requestPermission === "function" && boton) {
       /* iPhone: el permiso de movimiento solo se puede pedir con un toque, así que se ofrece un botón */
