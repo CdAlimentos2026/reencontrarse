@@ -9,7 +9,7 @@ const META_PIXEL_ID = "";         // ej. 1234567890
 const DOMINIO       = "";         // ej. https://reencontrarse.com
 const LINKS = {
   youtube:     "https://www.youtube.com/@PabloMartinChef",                                          // canal o playlist del podcast
-  spotify:     "",                                          // show en Spotify
+  spotify:     "https://open.spotify.com/show/5IHUWadyj2WEvNmuFeKRlf",                                          // show en Spotify
   igPodcast:   "https://www.instagram.com/reencontrarsepodcast/",
   comunidad:   "https://whatsapp.com/channel/0029Vb6taNj7tkj2rBu7kK1s",   // canal de WhatsApp de Pablo
   igPablo:     "https://www.instagram.com/pablomartinchef/",
