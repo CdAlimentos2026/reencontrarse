@@ -323,6 +323,17 @@
     medir(); window.addEventListener("resize", medir); window.addEventListener("load", medir);
   })();
 
+  /* ---------- Historias del catering: se abren en un celular, con sonido, y arrancan solo con play ---------- */
+  (function () {
+    const pop = $("#celPop"); if (!pop || !pop.showModal) return;
+    const vid = $("video", pop);
+    const abrir = () => { if (!vid.getAttribute("src")) vid.src = vid.dataset.src; pop.showModal(); vid.muted = false; const p = vid.play(); if (p) p.catch(() => {}); };
+    [$("#verHistoria"), $(".tour-catering")].forEach(el => el && el.addEventListener("click", abrir));
+    $("#celCerrar").addEventListener("click", () => pop.close());
+    pop.addEventListener("click", e => { if (e.target === pop) pop.close(); });
+    pop.addEventListener("close", () => vid.pause());
+  })();
+
   /* ---------- Landing de un cliente: se abre en una ventana, sin salir de la página ---------- */
   (function () {
     const btn = $("#verLanding"), pop = $("#landingPop");
