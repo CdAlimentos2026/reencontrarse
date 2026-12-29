@@ -6,7 +6,7 @@
   const MARCAS = { youtube: "LINK YOUTUBE", spotify: "LINK SPOTIFY", igPodcast: "LINK INSTAGRAM PODCAST", comunidad: "LINK COMUNIDAD", contacto: "EMAIL CONTACTO" };
   const VISTAS = {
     inicio:     { t: "Reencontrarse · El podcast de vida consciente de Pablo Martín", d: "Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín." },
-    partners:   { t: "Partners · Sumá tu marca a Reencontrarse", d: "Tu marca, dentro de una conversación que la gente elige escuchar. Pedí el kit de medios de Reencontrarse." },
+    partners:   { t: "Partners · Sumá tu marca a Reencontrarse", d: "Tu marca, dentro de una conversación que la gente elige escuchar. Contanos de tu marca y te contactamos para charlar." },
     participar: { t: "Participar · Postulate como invitado de Reencontrarse", d: "Buscamos personas con una historia real y algo serio para decir sobre cómo comemos, cómo nos movemos y cómo pensamos." }
   };
   const PILARES = { como: "Soy lo que como", hago: "Soy lo que hago", pienso: "Soy lo que pienso" };
@@ -240,6 +240,9 @@
     const pin = $(".scrolly-pin", sec), barra = $(".scrolly-barra span", sec), caps = $$(".tour-cap", sec);
     /* dónde empieza cada tramo dentro del video, en segundos */
     const SEG = [0, 6, 11.5, 17.5, 23.5, 29.5, 35.5, 43.5, 49.5, 55.8];
+    /* qué tramo del video acompaña a cada capítulo, y los pasos de scroll: los zócalos tienen uno cada uno */
+    const TRAMO = [0, 1, 2, 3, 0, 4, 5, 6, 7, 8];
+    const PASOS = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [6, 0], [7, 0], [8, 0], [9, 0]];
     let cap = -1, cerca = false, pedido = false, andando = false;
     const contar = el => {
       const hasta = Number(el.dataset.hasta), dec = Number(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
@@ -251,8 +254,9 @@
       if (cerca && vistaActual === "partners" && v.getAttribute("src")) { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); }
       else v.pause();
     };
-    const saltar = () => { if (v.readyState >= 1 && cap >= 0) { try { v.currentTime = SEG[cap] + 0.02; } catch (e) {} } };
-    const poner = i => {
+    const saltar = () => { if (v.readyState >= 1 && cap >= 0) { try { v.currentTime = SEG[TRAMO[cap]] + 0.02; } catch (e) {} } };
+    const poner = (i, sub) => {
+      pin.dataset.sub = sub;
       if (i === cap) return;
       cap = i; pin.dataset.cap = i; pin.dataset.tipo = i < 4 ? "dato" : "formato";
       caps.forEach((c, n) => c.classList.toggle("activa", n === i));
@@ -262,7 +266,7 @@
     /* el tramo se repite mientras el capítulo está en pantalla */
     const vigilar = () => {
       if (!cerca) { andando = false; return; }
-      if (cap >= 0 && v.readyState >= 1 && !v.seeking && (v.currentTime >= SEG[cap + 1] - 0.08 || v.currentTime < SEG[cap] - 0.3)) saltar();
+      if (cap >= 0 && v.readyState >= 1 && !v.seeking && (v.currentTime >= SEG[TRAMO[cap] + 1] - 0.08 || v.currentTime < SEG[TRAMO[cap]] - 0.3)) saltar();
       requestAnimationFrame(vigilar);
     };
     v.addEventListener("ended", () => { saltar(); tocar(); });
@@ -279,7 +283,8 @@
       const k = Math.max(0, Math.min(1, -r.top / largo));
       barra.style.setProperty("--avance", k.toFixed(4));
       sec.classList.toggle("avanzo", k > 0.02);
-      poner(Math.min(caps.length - 1, Math.floor(k * caps.length)));
+      const paso = PASOS[Math.min(PASOS.length - 1, Math.floor(k * PASOS.length))];
+      poner(paso[0], paso[1]);
     };
     window.addEventListener("scroll", scrolly.medir, { passive: true });
     window.addEventListener("resize", scrolly.medir);

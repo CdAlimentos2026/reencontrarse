@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/hero-flor.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=6" />
-  <link rel="stylesheet" href="css/reencontrarse.css?v=30" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=31" />
 
   <script type="application/ld+json">
   {
@@ -55,9 +55,6 @@
         <a data-privado="partners" hidden href="#partners">Partners</a>
         <a data-privado="participar" hidden href="#participar">Participar</a>
       </nav>
-      <a class="icon-btn" data-link="youtube" data-ev="click_youtube" data-solo-icono aria-label="Ver el podcast en YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500Z"/></svg>
-      </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
         <span class="menu-btn-label">Menú</span>
         <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
@@ -129,7 +126,6 @@
       <p class="section-label">— Partners</p>
       <h1 class="page-title" id="h-partners">Tu marca, dentro de una conversación que la gente <em>elige escuchar</em>.</h1>
       <p class="page-lead">Reencontrarse es el podcast de vida consciente de Pablo Martín. Una comunidad que lo sigue hace más de 20 años por su vida personal, por lo que cocina y por sus enseñanzas.</p>
-      <a class="hero-mail hero-mail--gold page-cta" href="#form-partners">Quiero el kit de medios</a>
     </section>
 
     <!-- ============ IMAGE MARQUEE ============ -->
@@ -196,6 +192,9 @@
       <div class="scrolly-pin" data-cap="0" data-tipo="dato">
         <div class="tour-stage" aria-hidden="true">
           <video id="scrollyVideo" muted playsinline disablepictureinpicture preload="none" poster="assets/img/partners-recorrido.webp" tabindex="-1"></video>
+          <div class="tour-catering">
+            <figure><img src="assets/img/catering.webp" alt="" loading="lazy" decoding="async"><figcaption>Historia</figcaption></figure>
+          </div>
           <div class="tour-zocalos">
             <img src="assets/img/zocalo-creadores.webp" alt="" loading="lazy" decoding="async">
             <img src="assets/img/zocalo-cursos.webp" alt="" loading="lazy" decoding="async">
@@ -242,6 +241,11 @@
           </article>
           <article class="tour-cap">
             <p class="tour-kicker">Cómo aparece tu marca</p>
+            <h3 class="tour-titulo">Canje de catering</h3>
+            <p class="tour-nota">Tu marca trae la comida para la jornada de grabación y Pablo lo agradece con historias en su Instagram.</p>
+          </article>
+          <article class="tour-cap">
+            <p class="tour-kicker">Cómo aparece tu marca</p>
             <h3 class="tour-titulo">Zócalo en el episodio</h3>
             <p class="tour-nota">Una placa con tu marca y una línea, en un momento del episodio. Estos son zócalos que ya salieron al aire.</p>
           </article>
@@ -277,8 +281,7 @@
       <iframe title="Landing de Lawen para el podcast" loading="lazy" referrerpolicy="no-referrer"></iframe>
     </dialog>
 
-    <section class="partners" aria-label="Los formatos">
-      <p class="section-label">— Para auspiciar<br>Te contamos algunas de las posibilidades</p>
+    <section class="partners" aria-label="Qué marcas pueden auspiciar">
       <div class="rubros">
         <p class="rubros-titulo">No hace falta que tu marca sea de alimentos.</p>
         <p class="rubros-texto">En Reencontrarse tiene lugar todo lo que acompaña una vida consciente.</p>
@@ -293,36 +296,6 @@
           <li class="pill pill--accent">¿Otro rubro? Escribinos</li>
         </ul>
       </div>
-      <ul class="partners-list formats">
-        <li class="partner"><div><h3>Canje de catering</h3><p>Descripción de YouTube y Spotify • Historias de Instagram</p></div><span class="partner-idx">01</span><p class="partner-detail">Comida para la jornada de grabación, agradecimiento en la descripción e historias.</p></li>
-        <li class="partner"><div><h3>Zócalo en el episodio</h3><p>Video completo • Clips</p></div><span class="partner-idx">02</span><p class="partner-detail">Placa con la marca y una línea, en un momento del episodio.</p></li>
-        <li class="partner"><div><h3>Producto en la mesa</h3><p>Video completo</p></div><span class="partner-idx">03</span><p class="partner-detail">El producto en la mesa o en los estantes del estudio, con planos de cerca.</p></li>
-        <li class="partner"><div><h3>QR a una landing de la marca</h3><p>Video completo</p></div><span class="partner-idx">04</span><p class="partner-detail">Un QR en pantalla con el llamado a la acción de la marca, que lleva a una página con contenido del episodio y un cupón del podcast.</p></li>
-        <li class="partner"><div><h3>Paquete de reels</h3><p>Instagram • Shorts</p></div><span class="partner-idx">05</span><p class="partner-detail">De un capítulo salen shorts y reels, para publicar en colaboración etiquetando las dos cuentas.</p></li>
-        <li class="partner partner--top"><div><h3>Presenta el programa</h3><p>Todo el programa</p></div><span class="partner-idx">06</span><p class="partner-detail">La marca que auspicia todo el programa: abre y cierra cada episodio.</p></li>
-      </ul>
-    </section>
-
-    <section class="showcase" aria-labelledby="h-acomp">
-      <h2 class="cupping-title" id="h-acomp">Quién ya acompaña</h2>
-      <p class="showcase-lead">Lawen es la marca aliada que presenta Reencontrarse. Así se ve una marca adentro del programa.</p>
-      <div class="cards-grid">
-        <article class="lot-card">
-          <img src="assets/img/pablo-lawen.webp" alt="Pablo Martín en el estudio con el nombre de Lawen en la pantalla de fondo" loading="lazy" width="600" height="800" />
-          <span class="lot-tag">Lawen · Marca aliada</span>
-          <h3 class="lot-name">Presenta el programa</h3>
-        </article>
-        <article class="lot-card">
-          <img src="assets/img/set-pablo.webp" alt="Cajas de producto de Lawen sobre la mesa del estudio, junto a Pablo Martín" loading="lazy" width="600" height="800" />
-          <span class="lot-tag">Lawen · Marca aliada</span>
-          <h3 class="lot-name">Producto en la mesa</h3>
-        </article>
-        <article class="lot-card">
-          <img src="assets/img/catering.webp" alt="Pablo Martín recibe una caja de GreenFactory en la puerta del estudio" loading="lazy" width="600" height="800" />
-          <span class="lot-tag">GreenFactory · Marca aliada</span>
-          <h3 class="lot-name">Canje de catering</h3>
-        </article>
-      </div>
     </section>
 
     <section class="about" aria-label="Cómo elegimos a las marcas">
@@ -332,26 +305,12 @@
       </figure>
       <div class="about-copy">
         <p>Acompañamos marcas que Pablo usaría en su casa. Si tu producto no encaja con lo que el programa cuenta, te lo vamos a decir.</p>
-        <ul class="pill-list about-pills">
-          <li class="pill">Menciones sin promesas de salud</li>
-          <li class="pill">Marca aliada, dicho al aire</li>
-          <li class="pill pill--accent">Sin precios publicados</li>
-        </ul>
       </div>
     </section>
 
-    <section class="showcase" aria-labelledby="h-trabajo">
-      <h2 class="cupping-title" id="h-trabajo">Cómo trabajamos</h2>
-      <ul class="foil-grid">
-        <li class="foil-card" style="--foil-hue: 20"><div class="foil-art" aria-hidden="true"><span class="foil-score">01</span></div><p><strong>Nos escribís</strong>Completás el formulario de abajo.</p></li>
-        <li class="foil-card" style="--foil-hue: 26"><div class="foil-art" aria-hidden="true"><span class="foil-score">02</span></div><p><strong>Te mandamos el kit</strong>Con la audiencia, los formatos y ejemplos.</p></li>
-        <li class="foil-card" style="--foil-hue: 32"><div class="foil-art" aria-hidden="true"><span class="foil-score">03</span></div><p><strong>Armamos juntos la propuesta</strong>A la medida de tu marca.</p></li>
-      </ul>
-    </section>
-
     <section class="form-section" id="form-partners" aria-labelledby="h-fp">
-      <p class="section-label">— Pedí el kit de medios</p>
       <h2 class="about-title" id="h-fp">Contanos de tu marca</h2>
+      <p class="form-lead">Y te contactamos para charlar.</p>
       <form id="fPartners" novalidate data-endpoint="PARTNERS" data-ev="enviar_partner" data-ok="Gracias. Te escribimos en menos de 48 horas hábiles.">
         <div class="f2">
           <div class="field"><label for="p-nombre">Nombre</label><input type="text" id="p-nombre" name="nombre" autocomplete="name" required></div>
@@ -392,7 +351,7 @@
         </div>
         <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
         <p class="fmsg" role="alert"></p>
-        <button class="btn-gold" type="submit">Quiero el kit de medios</button>
+        <button class="btn-gold" type="submit">Enviar</button>
       </form>
     </section>
   </main>
@@ -662,7 +621,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="js/config.js?v=3"></script>
   <script src="js/main.js?v=7"></script>
-  <script src="js/app.js?v=16"></script>
+  <script src="js/app.js?v=17"></script>
   <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
 </body>
 </html>
