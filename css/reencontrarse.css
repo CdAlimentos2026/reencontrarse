@@ -356,3 +356,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   content: ""; display: block; width: 22px; height: 2px;
   background: var(--gold); margin-bottom: 7px;
 }
+
+/* El carrusel se corre hasta 160px con el scroll: este margen evita que la primera foto salga de pantalla */
+.marquee-row { padding-left: calc(160px + clamp(14px, 2vw, 24px)); }
