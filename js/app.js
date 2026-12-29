@@ -242,6 +242,7 @@
     const SEG = [0, 6, 11.5, 17.5, 23.5, 29.5, 35.5, 43.5, 49.5, 55.8];
     /* qué tramo del video acompaña a cada capítulo, y los pasos de scroll: los zócalos tienen uno cada uno */
     const TRAMO = [0, 1, 2, 3, 0, 4, 5, 6, 7, 8];
+    const foto = $(".tour-foto", sec), lapiz = foto.getContext("2d");
     const PASOS = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [5, 1], [5, 2], [6, 0], [7, 0], [8, 0], [9, 0]];
     let cap = -1, cerca = false, pedido = false, andando = false;
     const contar = el => {
@@ -258,6 +259,17 @@
     const poner = (i, sub) => {
       pin.dataset.sub = sub;
       if (i === cap) return;
+      /* la escena que se va queda un instante encima: se aleja el zoom y se funde con la nueva */
+      if (cap >= 0 && TRAMO[i] !== TRAMO[cap] && v.readyState >= 2) {
+        try {
+          const cs = getComputedStyle(v);
+          lapiz.drawImage(v, 0, 0, foto.width, foto.height);
+          foto.style.transition = "none"; foto.style.transform = cs.transform; foto.style.filter = cs.filter; foto.style.opacity = 1;
+          foto.offsetWidth;
+          foto.style.transition = "opacity 1.3s ease 0.25s, transform 1.5s cubic-bezier(.3,.6,.2,1), filter 1s";
+          foto.style.transform = "none"; foto.style.filter = "none"; foto.style.opacity = 0;
+        } catch (e) {}
+      }
       cap = i; pin.dataset.cap = i; pin.dataset.tipo = i < 4 ? "dato" : "formato";
       caps.forEach((c, n) => c.classList.toggle("activa", n === i));
       $$(".tour-num", caps[i]).forEach(contar);
