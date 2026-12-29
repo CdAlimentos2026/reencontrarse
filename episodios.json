@@ -1,0 +1,116 @@
+{
+  "_ayuda": "Para sumar un episodio, copiá un bloque de 'episodios' y completalo. 'pilar' es como, hago o pienso. 'youtube' es el link del video: mientras esté vacío la tarjeta dice Próximamente. 'miniatura' es opcional (foto vertical 3:4): si no hay, se usa la del video o las iniciales. Después corré: python actualizar.py",
+  "episodios": [
+    {
+      "numero": 1,
+      "invitado": "Sebastián La Rosa",
+      "profesion": "Médico, especialista en longevidad",
+      "pilar": "hago",
+      "pregunta": "¿La fuerza de tu mano dice cuánto vas a vivir?",
+      "fecha": "",
+      "youtube": "",
+      "spotify": "",
+      "miniatura": "assets/img/inv-seba.webp"
+    },
+    {
+      "numero": 2,
+      "invitado": "Sebastián La Rosa",
+      "profesion": "Médico, desarrolla algoritmos para personalizar la salud",
+      "pilar": "como",
+      "pregunta": "¿Una mujer de 60 debería tomar creatina?",
+      "fecha": "",
+      "youtube": "",
+      "spotify": "",
+      "miniatura": "assets/img/inv-seba.webp"
+    },
+    {
+      "numero": 3,
+      "invitado": "Claudia González de Vicenzo",
+      "profesion": "Facilitadora de procesos de autoconocimiento",
+      "pilar": "pienso",
+      "pregunta": "¿Por qué tanta gente siente que no pertenece a este mundo?",
+      "fecha": "",
+      "youtube": "",
+      "spotify": "",
+      "miniatura": "assets/img/inv-claudia.webp"
+    },
+    {
+      "numero": 4,
+      "invitado": "Florencia García",
+      "profesion": "Licenciada en Enfermería, fundadora de Lawen (marca aliada)",
+      "pilar": "como",
+      "pregunta": "¿Natural es lo mismo que seguro?",
+      "fecha": "",
+      "youtube": "",
+      "spotify": "",
+      "miniatura": ""
+    },
+    {
+      "numero": 5,
+      "invitado": "Jimena La Torre",
+      "profesion": "Astróloga y escritora",
+      "pilar": "pienso",
+      "pregunta": "[PREGUNTA DEL EPISODIO]",
+      "fecha": "",
+      "youtube": "",
+      "spotify": "",
+      "miniatura": "assets/img/jimena-2.webp"
+    }
+  ],
+  "invitados": [
+    {
+      "nombre": "Sebastián La Rosa",
+      "profesion": "Médico, especialista en longevidad",
+      "instagram": "dr.larosa",
+      "foto": "assets/img/inv-seba.webp"
+    },
+    {
+      "nombre": "Jimena La Torre",
+      "profesion": "Astróloga y escritora",
+      "instagram": "jimenalatorre",
+      "foto": "assets/img/jimena-3.webp"
+    },
+    {
+      "nombre": "Claudia González de Vicenzo",
+      "profesion": "Facilitadora de autoconocimiento y constelaciones",
+      "instagram": "claudiagdv",
+      "foto": "assets/img/inv-claudia.webp"
+    },
+    {
+      "nombre": "Liliana Gastal",
+      "profesion": "Médica pediatra y Ayurveda",
+      "instagram": "institutoayurveda",
+      "foto": "assets/img/inv-liliana.webp"
+    },
+    {
+      "nombre": "Noelia Viski",
+      "profesion": "Licenciada en Nutrición y Ayurveda",
+      "instagram": "institutoayurveda",
+      "foto": "assets/img/inv-noelia.webp"
+    },
+    {
+      "nombre": "Mariano Parapar",
+      "profesion": "Médico homeópata",
+      "instagram": "dr.marianoparapar",
+      "foto": "assets/img/inv-mariano.webp"
+    },
+    {
+      "nombre": "Florencia García",
+      "profesion": "Lic. en Enfermería, fundadora de Lawen (marca aliada)",
+      "instagram": "lawen.labs",
+      "foto": ""
+    },
+    {
+      "nombre": "Soledad Maloberti",
+      "profesion": "Veterinaria y terapeuta en flores de Bach",
+      "instagram": "camino_del_almaok",
+      "foto": ""
+    },
+    {
+      "nombre": "Claudio Vlach",
+      "profesion": "Licenciado en Nutrición, Creadores de Alimentos",
+      "instagram": "creadoresdealimentos",
+      "foto": ""
+    }
+  ]
+}

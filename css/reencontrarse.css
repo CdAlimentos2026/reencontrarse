@@ -1,0 +1,342 @@
+/* ============================================================
+   REENCONTRARSE — capa propia sobre la plantilla Tolva.
+   Solo lo que Tolva no trae: vistas, pestañas, formularios,
+   tarjetas de episodio e invitados, y ajustes de marca.
+   ============================================================ */
+
+:root {
+  /* Paleta del manual: Brillo, Oro Reencuentro, Bronce. El oro va liso, sin degradados. */
+  --g1: #EFD387; --g2: #C2914A; --g3: #744D20;
+  --nogal: #8D6237; --papel: #FAF6EE;
+  --gold: #C2914A;
+  --como: #C2914A; --hago: #C2914A; --pienso: #C2914A;
+  --card: #381F09;
+  --font-quote: "Cormorant Garamond", Georgia, serif;
+  --line: rgba(242, 235, 221, 0.16);
+  --step-giant: clamp(2.2rem, 9.2vw, 9.6rem);
+}
+
+.view[hidden] { display: none; }
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 60; background: var(--ember); color: var(--ink); padding: 10px 16px; border-radius: 8px; font-weight: 600; }
+.skip-link:focus { top: 16px; }
+.site-footer :focus-visible { outline-color: var(--g3); }
+
+/* ---------- Pestañas en la barra ---------- */
+.header-tabs { display: flex; gap: 4px; margin-right: 6px; }
+.header-tabs a {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 18px;
+  border: 1px solid transparent; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s;
+}
+.header-tabs a:hover { border-color: var(--line); }
+.header-tabs a[aria-current="page"] { border-color: var(--ember); color: var(--ember); }
+.site-menu a[aria-current="page"] { color: var(--ember); }
+@media (max-width: 760px) {
+  .header-tabs { display: none; }
+  .wordmark { font-size: 1.15rem; }
+}
+
+/* ---------- Hero: el video del set a todo el ancho, entero (16:9) y sin audio ---------- */
+.hero {
+  --over: max(0px, 56.25vw - 100svh);          /* lo que el video excede la primera pantalla */
+  min-height: 56.25vw; padding-bottom: calc(60px + var(--over));
+}
+.hero-media {
+  inset: 0; left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto;
+  transform: none; border-radius: 0; margin: 0;
+}
+.hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9); }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(18, 12, 7, 0.85) 0, rgba(18, 12, 7, 0.7) 70px, rgba(18, 12, 7, 0.12) 170px, rgba(18, 12, 7, 0.2) 45%,
+    rgba(18, 12, 7, 0.82) calc(100% - var(--over) - 60px), rgba(18, 12, 7, 0.82) 100%);
+}
+.hero-title { font-weight: 700; letter-spacing: 0.01em; }  /* conserva el efecto de mezcla (difference) de Tolva */
+.hero-pause {
+  position: absolute; right: var(--pad-x); top: 92px; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(18, 12, 7, 0.6); border: 1px solid var(--line); font-size: 0.8rem; z-index: 3;
+}
+.hero-sub { bottom: calc(var(--over) + clamp(118px, 17vh, 160px)); color: var(--bone); font-weight: 600; letter-spacing: 0.24em; }
+.hero-lead {
+  position: absolute; z-index: 2; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--over) + clamp(88px, 13.5vh, 126px)); color: var(--smoke); font-size: 0.98rem; white-space: nowrap;
+}
+.hero-socials { bottom: calc(var(--over) + 28px); }
+.hero-cta { position: absolute; z-index: 2; right: var(--pad-x); bottom: calc(var(--over) + 28px); display: flex; gap: 10px; }
+.hero-cta .hero-mail { position: static; }
+.hero-mail--gold { background: var(--gold); color: #120C07; border-color: transparent; font-weight: 600; }
+.hero-mail--gold:hover { color: #120C07; border-color: transparent; background: var(--g1); }
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  /* En celular y tablet vertical el video va entero arriba y el texto debajo */
+  .hero { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 76px 0 28px; }
+  .hero-media { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .hero-media::after { background: linear-gradient(180deg, rgba(18, 12, 7, 0.15), rgba(18, 12, 7, 0.45)); }
+  .hero-title { position: absolute; left: 0; right: 0; top: calc(76px + 28.125vw); transform: translateY(-50%); font-size: 8.4vw; }
+  .hero-pause { right: 10px; top: 10px; }
+  .hero-sub, .hero-lead { position: static; transform: none; white-space: normal; text-align: center; padding: 0 var(--pad-x); }
+  .hero-sub { margin-top: 28px; font-size: 0.7rem; letter-spacing: 0.2em; }
+  .hero-lead { margin-top: 10px; font-size: 0.95rem; }
+  .hero-cta { position: static; flex-direction: column; gap: 8px; width: calc(100% - 2 * var(--pad-x)); margin-top: 24px; }
+  .hero-cta .hero-mail { justify-content: center; padding: 0 14px; height: 48px; }
+  .hero-socials { position: static; transform: none; margin-top: 18px; }
+}
+
+/* ---------- Marcadores de datos pendientes ---------- */
+.mark {
+  font: 600 0.7rem/1 ui-monospace, monospace; letter-spacing: 0; text-transform: none;
+  background: rgba(216, 177, 118, 0.14); color: var(--smoke); border: 1px dashed var(--smoke);
+  border-radius: 6px; padding: 4px 6px; white-space: nowrap;
+}
+.pend { outline: 1px dashed var(--smoke); outline-offset: 3px; }
+.hero-mail--gold .mark, .btn-dark .mark, .btn-gold .mark { background: rgba(18, 12, 7, 0.85); color: var(--g1); border-color: #120C07; }
+.site-footer .mark { color: var(--g3); border-color: var(--g3); background: rgba(116, 77, 32, 0.1); }
+.site-footer .btn-dark .mark { color: var(--g1); }
+
+/* ---------- Botón en filas y en pilares ---------- */
+.partner-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+  transition: border-color 0.25s, color 0.25s; min-height: 44px;
+}
+.partner-link:hover { border-color: var(--ember); color: var(--ember); }
+.service .partner-link { margin-top: 18px; }
+.service[data-pilar="como"] .service-num { color: var(--como); }
+.service[data-pilar="hago"] .service-num { color: var(--hago); }
+.service[data-pilar="pienso"] .service-num { color: var(--pienso); }
+
+/* ---------- Episodio destacado ---------- */
+.feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "title title" "media copy"; padding-top: 0; }
+.feature-media { grid-area: media; }
+.feature .about-copy { font-size: var(--step-body); }
+.feat-q { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -0.01em; margin: 14px 0; }
+.feat-who { color: var(--smoke); }
+.feat-who b { color: var(--bone); font-weight: 600; }
+.feature .hero-mail { position: static; margin-top: 24px; }
+.thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius);
+  overflow: hidden; background: var(--ink-soft); padding: 0;
+}
+.thumb img, .thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.thumb .foil-art { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+.play {
+  position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%;
+  background: var(--gold); display: grid; place-items: center; transition: transform 0.25s;
+}
+.thumb:hover .play { transform: scale(1.08); }
+.play svg { width: 28px; height: 28px; margin-left: 4px; fill: #120C07; }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; grid-template-areas: "title" "media" "copy"; } }
+
+/* ---------- Tarjetas de episodio (lot-card de Tolva) ---------- */
+.lots-filters { margin-top: clamp(20px, 3vh, 32px); }
+.lots-filters .pill { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; transition: border-color 0.25s, color 0.25s; }
+.lots-filters .pill[aria-pressed="true"] { border-color: var(--ember); color: var(--ember); }
+.lots-filters .pill[aria-pressed="false"] { border-color: var(--line); color: var(--bone); }
+.lot-card[hidden] { display: none; }
+.lot-media { position: relative; }
+.lot-media > img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.lot-media .lot-more { bottom: 16px; }
+.lot-card .foil-score { font-size: clamp(3.4rem, 7vw, 6rem); }
+.lot-card[data-pilar] .lot-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--como); }
+.lot-card[data-pilar="hago"] .lot-tag::before { background: var(--hago); }
+.lot-card[data-pilar="pienso"] .lot-tag::before { background: var(--pienso); }
+.lot-card .lot-name { font-size: clamp(1.15rem, 1.9vw, 1.55rem); line-height: 1.12; text-transform: none; font-weight: 700; }
+.lot-who { margin-top: 8px; color: var(--smoke); font-size: var(--step-small); }
+.lot-who b { color: var(--bone); font-weight: 600; }
+.lots-empty { padding: 0 var(--pad-x); color: var(--smoke); }
+/* Sin GSAP o con movimiento reducido: el carrusel se desliza a mano */
+.no-motion .lots-pin, .no-motion .cupping-pin { min-height: 0; overflow-x: auto; padding-bottom: 40px; }
+
+/* ---------- Quién pregunta ---------- */
+.about-copy p + p { margin-top: 0.8em; }
+.about-quote { font-family: var(--font-quote); font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.15; color: var(--g1); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+.stats li { padding: 18px 12px 18px 0; border-bottom: 1px solid var(--line); }
+.stats strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; color: var(--ember); }
+.stats span { font-size: var(--step-small); color: var(--smoke); }
+.stats--row { margin-top: 40px; }
+.stats-note { margin-top: 12px; font-size: 0.8rem !important; color: var(--smoke); }
+.about-pills { margin-top: 28px; }
+.about-pills .pill { font-size: 0.95rem; padding: 10px 20px; }
+
+/* ---------- Invitados (foil-card de Tolva) ---------- */
+.foil-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foil-art.has-photo::before, .foil-art.has-photo::after { display: none; }
+.foil-card > p strong { display: block; color: var(--bone); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; margin-bottom: 4px; }
+.foil-card > p a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ember); font-weight: 600; word-break: break-all; }
+.foil-card > p a:hover { text-decoration: underline; }
+
+/* ---------- Filas: detalle y QR ---------- */
+#qrBox img { border-radius: 12px; }
+#qrBox:empty { display: none; }
+.partner-idx { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 2.4vw, 1.8rem); color: var(--ember); }
+.formats .partner-detail { color: var(--bone); }
+.partner--top h3 { color: var(--g1); }
+.partners--no { padding-top: 0; }
+.partners--no .partner-idx { color: var(--smoke); }
+
+/* ---------- Encabezado de Partners y Participar ---------- */
+.page-hero { padding: clamp(150px, 24vh, 240px) var(--pad-x) clamp(40px, 8vh, 90px); max-width: 1240px; margin: 0 auto; }
+.page-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6.2vw, 5.4rem); line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance; }
+.page-title em { font-style: normal; color: var(--ember); }
+.page-lead { margin-top: clamp(20px, 4vh, 36px); max-width: 34em; font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.5; color: var(--smoke); }
+.page-cta { position: static; margin-top: clamp(24px, 4vh, 40px); height: 52px; padding: 0 28px; font-size: 1rem; }
+
+/* ---------- Grillas estáticas con tarjetas de Tolva ---------- */
+.showcase { padding: clamp(60px, 10vh, 140px) 0 0; max-width: 1240px; margin: 0 auto; }
+.showcase-lead { padding: 0 var(--pad-x) clamp(28px, 5vh, 56px); max-width: 40em; color: var(--smoke); margin-top: -18px; }
+.cards-grid, .foil-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); padding: 0 var(--pad-x); }
+.foil-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cards-grid .lot-card, .foil-grid .foil-card { width: auto; }
+.foil-grid .foil-art { aspect-ratio: 4 / 3; }
+@media (max-width: 900px) { .foil-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .cards-grid, .foil-grid { grid-template-columns: 1fr; }
+  .cards-grid .lot-card { max-width: 420px; }
+  .foil-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* ---------- Formularios ---------- */
+.form-section { padding: clamp(90px, 16vh, 180px) var(--pad-x); max-width: 900px; margin: 0 auto; }
+.form-section form { display: grid; gap: 28px; margin-top: clamp(28px, 5vh, 56px); }
+.f2 { display: grid; gap: 28px; }
+@media (min-width: 680px) { .f2 { grid-template-columns: 1fr 1fr; } }
+.field label, fieldset legend { display: block; padding: 0; margin-bottom: 8px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--smoke); }
+.opt { text-transform: none; letter-spacing: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 12px 0; background: transparent; color: var(--bone);
+  border: 0; border-bottom: 1px solid rgba(242, 235, 221, 0.45); border-radius: 0;
+  font: 400 1.15rem var(--font-text);
+}
+.field select { color-scheme: dark; }
+.field select option { background: var(--ink-soft); color: var(--bone); }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-bottom: 2px solid var(--ember); }
+.field [aria-invalid="true"] { border-bottom-color: #FF9A7A; }
+.err { color: #FFAB8F; font-size: 0.86rem; margin-top: 6px; }
+.err:empty { display: none; }
+.cnt { color: var(--smoke); font-size: 0.8rem; text-align: right; margin-top: 4px; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px; }
+.check { position: relative; cursor: pointer; }
+.check input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.check span { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; transition: border-color 0.25s, color 0.25s, background-color 0.25s; }
+.check input:checked + span { border-color: var(--ember); color: var(--ember); background: rgba(194, 145, 74, 0.1); }
+.check input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 3px; }
+.check--plain { display: flex; gap: 12px; align-items: flex-start; }
+.check--plain input { position: static; opacity: 1; width: 22px; height: 22px; flex: none; accent-color: var(--ember); margin-top: 2px; }
+.check--plain span { border: 0; padding: 0; min-height: 0; border-radius: 0; font-weight: 400; display: inline; }
+.check--plain input:checked + span { background: none; color: var(--bone); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fmsg { color: #FFAB8F; }
+.fmsg:empty { display: none; }
+.btn-gold { justify-self: start; display: inline-flex; align-items: center; height: 56px; padding: 0 32px; border-radius: 999px; background: var(--gold); color: #120C07; font-weight: 600; font-size: 1.05rem; transition: filter 0.25s; }
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-gold[disabled] { opacity: 0.6; cursor: wait; }
+.thanks { margin-top: clamp(28px, 5vh, 56px); padding: clamp(28px, 5vw, 56px); border: 1px solid var(--ember); border-radius: var(--radius); background: var(--ink-soft); }
+.thanks h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-h2); text-transform: uppercase; color: var(--ember); }
+.thanks p { margin-top: 12px; font-size: 1.15rem; }
+
+/* ---------- Pie ---------- */
+.footer-title { font-weight: 700; }
+.footer-mail:hover, .footer-pages a:hover { color: var(--g3); border-color: var(--g3); }
+.footer-pages ul { grid-template-columns: repeat(2, max-content); gap: 4px 32px; }
+.footer-pages a { display: inline-flex; align-items: center; min-height: 36px; }
+.footer-credit { margin-top: 16px; font-size: 0.85rem; color: var(--g3); max-width: 26em; }
+.footer-credit a { text-decoration: underline; }
+.footer-aviso { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 0.9rem; text-align: center; }
+.btn-dark:hover { background: var(--g3); color: var(--bone); }
+@media (max-width: 760px) {
+  /* En celular el pie es más alto que la pantalla: deja de ser fijo para que se pueda leer entero */
+  .site-footer { position: relative; min-height: 0; padding-top: 96px; }
+  .site-main { margin-bottom: 0; border-radius: 0; box-shadow: none; }
+  .footer-pages ul { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .footer-pages a { flex-wrap: wrap; gap: 4px; }
+  .footer-grid { margin-top: 40px; gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pause { display: none; }
+}
+
+/* ============================================================
+   MANUAL DE IDENTIDAD VISUAL v1.0 (dic. 2026), aplicado sobre Tolva.
+   Secciones 01 a 06 y 08 a 10. La 07 (elementos gráficos y retícula) no se usa.
+   ============================================================ */
+
+/* 06 · Tipografía: Montserrat hace casi todo; SemiBold en títulos y nombres, Bold solo en el título gigante */
+.wordmark { font-weight: 600; letter-spacing: 0.08em; font-size: 1.2rem; }
+.about-title, .lots-title, .cupping-title, .methods-title, .reviews-title, .footer-title, .page-title,
+.service h3, .partner h3, .lot-name, .feat-q, .thanks h3, .site-menu a { font-weight: 600; letter-spacing: 0; }
+.lot-card .lot-name { font-weight: 600; }
+.marquee-ghost { font-weight: 700; }
+.stats strong, .partner-idx, .foil-card > p strong { font-weight: 600; }
+/* Etiqueta de sección: SemiBold, mayúsculas, +24 % de interletra */
+.section-label, .footer-grid h3, .field label, fieldset legend { font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+.section-label { color: var(--ember); font-size: 0.75rem; }
+.opt { font-weight: 400; letter-spacing: 0; }
+/* Cormorant Garamond Italic: solo citas y frases destacadas */
+.review-card blockquote { font-family: var(--font-quote); font-style: italic; font-weight: 500; font-size: 1.35rem; line-height: 1.35; color: var(--bone); }
+
+/* 04 y 05 · Color: base Negro Raíz, maderas para profundidad, oro solo como acento */
+.site-main { box-shadow: 0 24px 48px rgba(18, 12, 7, 0.35); }
+.avatar { background: var(--nogal); color: var(--bone); }
+.review-card { border-color: rgba(194, 145, 74, 0.25); }
+.foil-art { background: var(--card); border: 1px solid rgba(194, 145, 74, 0.3); }
+.foil-art::before, .foil-art::after { display: none; }
+.foil-score { color: var(--ember); mix-blend-mode: normal; text-shadow: none; font-weight: 600; }
+.lot-card--all { border-color: rgba(194, 145, 74, 0.4); }
+.play { background: var(--ember); }
+.btn-gold:hover { filter: none; background: var(--g1); }
+/* Sobre Lino el oro no alcanza contraste para texto: se usa Bronce */
+.site-footer .section-label, .footer-grid h3 { color: var(--g3); }
+
+/* 09 · Zócalo: nombre en SemiBold con línea oro */
+.foil-card > p strong::before { content: ""; display: block; width: 40px; height: 2px; background: var(--ember); margin-bottom: 12px; }
+/* 09 · Aviso de salud: abajo, letra chica y fondo oscuro */
+.footer-aviso {
+  margin: 28px calc(-1 * var(--pad-x)) -40px; padding: 14px var(--pad-x); border: 0;
+  background: var(--ink); color: var(--bone); font-size: 0.8rem; line-height: 1.5; text-align: center;
+}
+
+/* 08 · Fotografía: cálida, saturación −10 */
+.marquee img, .about-media img, .services-media img, .lot-media img, .foil-art img, .thumb img { filter: saturate(0.9); }
+
+/* 02 y 03 · Logo: versiones del manual, con zona de reserva (un cuarto del alto) y 160 px de ancho mínimo */
+.footer-logo { display: block; width: 230px; height: auto; margin: 0 0 30px auto; }
+.menu-logo { display: block; width: min(300px, 62vw); height: auto; margin: 0 auto clamp(24px, 5vh, 48px); }
+.site-menu { align-content: center; }
+@media (max-width: 760px) { .footer-logo { margin-left: 0; width: 200px; } }
+
+/* Redes de Pablo en "Quién pregunta" */
+.redes-pablo { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.redes-pablo .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--bone); transition: border-color 0.25s, color 0.25s; }
+.redes-pablo .pill:hover { border-color: var(--ember); color: var(--ember); }
+
+/* Logo de Creadores de Alimentos (sin fondo) en el crédito del pie */
+.footer-credit { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.footer-creadores { display: inline-flex; align-items: center; min-height: 44px; transition: opacity 0.25s; }
+.footer-creadores:hover img { opacity: 1; }
+.footer-creadores img { display: block; width: 104px; height: auto; opacity: 0.7; }
+.footer-credit--lawen { margin-top: 6px; }
+
+/* Ventanas más altas que 16:9: el video va entero arriba y el hero completa la pantalla, así el pie no asoma cortado */
+@media (min-width: 1001px) and (max-aspect-ratio: 16/9), (min-width: 761px) and (orientation: landscape) and (max-aspect-ratio: 16/9) {
+  .hero { min-height: 100svh; }
+  .hero-media { height: 56.25vw; bottom: auto; }
+  .hero-media::after { background: linear-gradient(180deg, rgba(18, 12, 7, 0.85) 0, rgba(18, 12, 7, 0.7) 70px, rgba(18, 12, 7, 0.12) 170px, rgba(18, 12, 7, 0.2) 60%, #120C07 100%); }
+  .hero-title { top: calc((56.25vw - 100svh) / 2); }
+}
+.btn-dark { gap: 10px; }
+/* Tablet vertical: el texto se reparte en el espacio que queda debajo del video */
+@media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
+  .hero { min-height: 100svh; }
+  .hero-sub { margin-top: auto; font-size: 0.9rem; }
+  .hero-lead { font-size: 1.1rem; }
+  .hero-cta { max-width: 460px; margin-bottom: auto; }
+}
+@media (min-width: 761px) and (max-width: 900px) { .header-tabs a { padding: 0 11px; } }
+
+/* Pestañas ocultas (claves en js/config.js) */
+[data-privado][hidden], .header-tabs[hidden], .menu-btn[hidden] { display: none; }

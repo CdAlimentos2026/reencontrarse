@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reencontrarse · El podcast de vida consciente de Pablo Martín</title>
+  <meta name="description" content="Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#120C07" />
+  <link rel="canonical" href="[DOMINIO]/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Reencontrarse Podcast" />
+  <meta property="og:title" content="Reencontrarse · El podcast de vida consciente de Pablo Martín" />
+  <meta property="og:description" content="Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo-192.webp" type="image/webp" />
+  <link rel="apple-touch-icon" href="assets/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/hero-wide.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=13" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PodcastSeries",
+    "name": "Reencontrarse",
+    "description": "Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín.",
+    "inLanguage": "es",
+    "image": "assets/og.jpg",
+    "author": { "@type": "Person", "name": "Pablo Martín", "sameAs": ["https://pablomartinchef.com.ar", "https://www.instagram.com/pablomartinchef/", "https://www.tiktok.com/@pablomartinchef", "https://www.facebook.com/pablomartinchef", "https://x.com/Pablomartinchef", "https://www.linkedin.com/in/pablomartinchef"] },
+    "sameAs": "https://www.instagram.com/reencontrarsepodcast/",
+    "publisher": { "@type": "Organization", "name": "Creadores de Alimentos" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Saltar al contenido</a>
+
+  <!-- trazo compartido por los textos que giran -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs></svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="Reencontrarse, ir al inicio">Reencontrarse</a>
+    <div class="header-actions">
+      <nav class="header-tabs" aria-label="Secciones del sitio">
+        <a href="#inicio">Inicio</a>
+        <a data-privado="partners" hidden href="#partners">Partners</a>
+        <a data-privado="participar" hidden href="#participar">Participar</a>
+      </nav>
+      <a class="icon-btn" data-link="youtube" data-ev="click_youtube" data-solo-icono aria-label="Ver el podcast en YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500Z"/></svg>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-btn-label">Menú</span>
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ OVERLAY MENU ============ -->
+  <nav class="site-menu" id="site-menu" aria-label="Menú principal" hidden>
+    <div>
+    <img class="menu-logo" src="assets/logo-principal.webp" alt="Reencontrarse Podcast" width="720" height="374" loading="lazy" />
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li data-privado="participar" hidden><a href="#episodios">Episodios</a></li>
+      <li data-privado="participar" hidden><a href="#invitados">Invitados</a></li>
+      <li data-privado="partners" hidden><a href="#partners">Partners</a></li>
+      <li data-privado="participar" hidden><a href="#participar">Participar</a></li>
+    </ul>
+    </div>
+  </nav>
+
+  <div class="site-main" id="top">
+
+  <!-- ==================================================================
+       VISTA INICIO
+       ================================================================== -->
+  <main class="view" id="v-inicio">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Presentación">
+      <figure class="hero-media">
+        <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-wide.webp" aria-hidden="true" tabindex="-1"></video>
+        <button class="hero-pause" id="heroPause" type="button" aria-pressed="false" aria-label="Pausar el video">❚❚</button>
+      </figure>
+      <h1 class="hero-title"><span class="hero-line">REENCONTRARSE</span></h1>
+      <p class="hero-sub">Conversaciones para vivir más consciente</p>
+      <p class="hero-lead">Lo que comés, lo que hacés y lo que pensás. Con Pablo Martín.</p>
+      <ul class="hero-socials" aria-label="Redes">
+        <li><a class="icon-btn" data-link="igPodcast" data-solo-icono aria-label="Instagram del podcast"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle class="dot" cx="16.8" cy="7.2" r="1.1"/></svg></a></li>
+        <li><a class="icon-btn" data-link="igPablo" data-solo-icono aria-label="Instagram de Pablo Martín"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/></svg></a></li>
+        <li><a class="icon-btn" data-link="spotify" data-ev="click_spotify" data-solo-icono aria-label="Escuchar en Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.500 10.500c2.600-.800 4.900-.500 7 .800M9 13.200c2-.600 3.700-.300 5.400.700"/></svg></a></li>
+      </ul>
+      <div class="hero-cta">
+        <a class="hero-mail hero-mail--gold" data-link="youtube" data-ev="click_youtube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500Z"/></svg>
+          Ver en YouTube
+        </a>
+        <a class="hero-mail" data-link="spotify" data-ev="click_spotify">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 10.500c2.600-.800 4.900-.500 7 .800M9 13.200c2-.600 3.700-.300 5.400.700"/></svg>
+          Escuchar en Spotify
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       VISTA PARTNERS
+       ================================================================== -->
+  <main class="view" id="v-partners" hidden>
+
+    <section class="page-hero" aria-labelledby="h-partners">
+      <p class="section-label">— Partners</p>
+      <h1 class="page-title" id="h-partners">Tu marca, dentro de una conversación que la gente <em>elige escuchar</em>.</h1>
+      <p class="page-lead">Reencontrarse es el podcast de vida consciente de Pablo Martín. Una comunidad que lo sigue hace años por lo que cocina y por cómo elige.</p>
+      <a class="hero-mail hero-mail--gold page-cta" href="#form-partners">Quiero el kit de medios</a>
+    </section>
+
+    <!-- ============ IMAGE MARQUEE ============ -->
+    <section class="marquee" aria-label="Desde el estudio">
+      <p class="marquee-ghost" aria-hidden="true">VIDA&nbsp;CONSCIENTE</p>
+      <div class="marquee-rows">
+        <div class="marquee-row" data-dir="-1">
+          <figure><img src="assets/img/set-pablo.webp" alt="Pablo Martín en la mesa del estudio, frente al micrófono" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/pablo-invitada-1.webp" alt="Pablo Martín con una invitada en el estudio" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/pablo-jardin.webp" alt="Pablo Martín en un jardín, de brazos cruzados" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/set-centro.webp" alt="La pantalla del estudio con el logo de Reencontrarse" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/jimena-1.webp" alt="Una invitada explica una idea con las manos" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/equipo.webp" alt="Pablo Martín con el equipo de grabación en el estudio" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/mesa-cuenco.webp" alt="Un cuenco tibetano y un plato con raíces sobre la mesa del estudio" loading="lazy" width="600" height="800"></figure>
+        </div>
+        <div class="marquee-row" data-dir="1">
+          <figure><img src="assets/img/pablo-invitada-2.webp" alt="Pablo Martín con otra invitada después de grabar" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/pablo-lawen.webp" alt="Pablo Martín con el nombre de Lawen en la pantalla de fondo" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/invitada.webp" alt="Una invitada sonríe durante la grabación" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/jimena-3.webp" alt="Una invitada en plena charla" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/pablo-calle.webp" alt="Pablo Martín en la calle, apoyado contra una persiana" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/pablo-1.webp" alt="Pablo Martín piensa una pregunta" loading="lazy" width="600" height="800"></figure>
+          <figure><img src="assets/img/set-jimena.webp" alt="Una invitada apoyada en la mesa del estudio" loading="lazy" width="600" height="800"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIÉN PREGUNTA (about de tolva) ============ -->
+    <section class="about" id="pablo" aria-label="Quién pregunta">
+      <h2 class="about-title">Quién pregunta</h2>
+      <figure class="about-media">
+        <img src="assets/img/pablo-cocina.webp" alt="Pablo Martín sonríe apoyado en la mesada de su cocina" loading="lazy" width="600" height="800" />
+      </figure>
+      <div class="about-copy">
+        <p>Pablo Martín es cocinero y periodista. Pasó por los extremos y volvió a un lugar habitable. Hoy pregunta lo que cualquiera se preguntaría, y deja que cada uno saque sus conclusiones.</p>
+        <p class="about-quote">Comer mejor sin extremos.</p>
+        <ul class="stats" aria-label="Pablo en números">
+          <li><strong>452 mil</strong><span>lo siguen en Instagram</span></li>
+          <li><strong>101 mil</strong><span>suscriptores en YouTube</span></li>
+          <li><strong>+20 años</strong><span>hablando del tema</span></li>
+          <li><strong>11</strong><span>libros publicados</span></li>
+        </ul>
+        <p class="stats-note">Datos a noviembre de 2026.</p>
+        <ul class="pills about-pills redes-pablo" aria-label="Dónde encontrar a Pablo Martín">
+          <li><a class="pill" data-link="webPablo">Web</a></li>
+          <li><a class="pill" data-link="igPablo">Instagram</a></li>
+          <li><a class="pill" data-link="tiktokPablo">TikTok</a></li>
+          <li><a class="pill" data-link="facebookPablo">Facebook</a></li>
+          <li><a class="pill" data-link="xPablo">X</a></li>
+          <li><a class="pill" data-link="linkedinPablo">LinkedIn</a></li>
+          <li><a class="pill" data-link="whatsappPablo">Canal de WhatsApp</a></li>
+          <li><a class="pill" data-link="tienda">Tienda online</a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="services" aria-label="Por qué acá">
+      <div class="services-media" aria-hidden="true">
+        <img class="is-active" data-service="0" src="assets/img/pablo-verde.webp" alt="" loading="lazy" width="600" height="800" />
+        <img data-service="1" src="assets/img/jimena-1.webp" alt="" loading="lazy" width="600" height="800" />
+        <img data-service="2" src="assets/img/set-centro.webp" alt="" loading="lazy" width="600" height="800" />
+      </div>
+      <div class="services-list">
+        <p class="section-label">— Por qué acá</p>
+        <ol>
+          <li class="service is-active">
+            <h3><span class="service-num">01</span>Una audiencia que confía</h3>
+            <p>Busca comer y vivir mejor, y le compra a Pablo lo que recomienda.</p>
+          </li>
+          <li class="service">
+            <h3><span class="service-num">02</span>Rinde toda la semana</h3>
+            <p>Un formato largo que se ve entero, más clips y reels durante toda la semana.</p>
+          </li>
+          <li class="service">
+            <h3><span class="service-num">03</span>Producción profesional</h3>
+            <p>Se graba en el estudio de Creadores de Alimentos.</p>
+          </li>
+        </ol>
+        <ul class="stats stats--row" aria-label="Pablo en números">
+          <li><strong>452 mil</strong><span>seguidores en Instagram</span></li>
+          <li><strong>101 mil</strong><span>suscriptores en YouTube</span></li>
+          <li><strong>+20 años</strong><span>hablando del tema</span></li>
+          <li><strong>11</strong><span>libros publicados</span></li>
+        </ul>
+        <p class="stats-note">Datos a noviembre de 2026. El detalle de audiencia va en el kit de medios.</p>
+      </div>
+    </section>
+
+    <section class="partners" aria-label="Los formatos">
+      <p class="section-label">— Los formatos<br>De menor a mayor compromiso</p>
+      <ul class="partners-list formats">
+        <li class="partner"><div><h3>Canje de catering</h3><p>Descripción de YouTube y Spotify • Historias de Instagram</p></div><span class="partner-idx">01</span><p class="partner-detail">Comida para la jornada de grabación, agradecimiento en la descripción e historias.</p></li>
+        <li class="partner"><div><h3>Zócalo en el episodio</h3><p>Video completo • Clips</p></div><span class="partner-idx">02</span><p class="partner-detail">Placa con la marca y una línea, en un momento del episodio.</p></li>
+        <li class="partner"><div><h3>Mención de Pablo</h3><p>Video • Audio • Clips</p></div><span class="partner-idx">03</span><p class="partner-detail">Pablo cuenta el producto con sus palabras, 20 a 30 segundos.</p></li>
+        <li class="partner"><div><h3>Producto en la mesa</h3><p>Video completo</p></div><span class="partner-idx">04</span><p class="partner-detail">El producto a la vista durante el episodio, sin mención.</p></li>
+        <li class="partner"><div><h3>QR a una landing de la marca</h3><p>Video completo</p></div><span class="partner-idx">05</span><p class="partner-detail">Un QR en pantalla que lleva a una página de la marca con contenido del episodio y un cupón del podcast.</p></li>
+        <li class="partner"><div><h3>Paquete de reels</h3><p>Instagram • Shorts</p></div><span class="partner-idx">06</span><p class="partner-detail">Varios reels hechos del mismo rodaje, para la marca y para las redes de Pablo.</p></li>
+        <li class="partner partner--top"><div><h3>Presenta el programa</h3><p>Todo el programa</p></div><span class="partner-idx">07</span><p class="partner-detail">La marca abre y cierra cada episodio, con todo lo anterior.</p></li>
+      </ul>
+    </section>
+
+    <section class="showcase" aria-labelledby="h-acomp">
+      <h2 class="cupping-title" id="h-acomp">Quién ya acompaña</h2>
+      <p class="showcase-lead">Lawen es la marca aliada que presenta Reencontrarse. Así se ve una marca adentro del programa.</p>
+      <div class="cards-grid">
+        <article class="lot-card">
+          <img src="assets/img/pablo-lawen.webp" alt="Pablo Martín en el estudio con el nombre de Lawen en la pantalla de fondo" loading="lazy" width="600" height="800" />
+          <span class="lot-tag">Lawen · Marca aliada</span>
+          <h3 class="lot-name">Presenta el programa</h3>
+        </article>
+        <article class="lot-card">
+          <img src="assets/img/set-pablo.webp" alt="Cajas de producto de Lawen sobre la mesa del estudio, junto a Pablo Martín" loading="lazy" width="600" height="800" />
+          <span class="lot-tag">Lawen · Marca aliada</span>
+          <h3 class="lot-name">Producto en la mesa</h3>
+        </article>
+        <article class="lot-card">
+          <img src="assets/img/catering.webp" alt="Pablo Martín recibe una caja de GreenFactory en la puerta del estudio" loading="lazy" width="600" height="800" />
+          <span class="lot-tag">GreenFactory · Marca aliada</span>
+          <h3 class="lot-name">Canje de catering</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" aria-label="Cómo elegimos a las marcas">
+      <h2 class="about-title">Cómo elegimos a las marcas</h2>
+      <figure class="about-media">
+        <img src="assets/img/pablo-frutas.webp" alt="Pablo Martín en su cocina, con una canasta de frutas" loading="lazy" width="600" height="800" />
+      </figure>
+      <div class="about-copy">
+        <p>Acompañamos marcas que Pablo usaría en su casa. Si tu producto no encaja con lo que el programa cuenta, te lo vamos a decir.</p>
+        <ul class="pill-list about-pills">
+          <li class="pill">Menciones sin promesas de salud</li>
+          <li class="pill">Marca aliada, dicho al aire</li>
+          <li class="pill pill--accent">Sin precios publicados</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="h-trabajo">
+      <h2 class="cupping-title" id="h-trabajo">Cómo trabajamos</h2>
+      <ul class="foil-grid">
+        <li class="foil-card" style="--foil-hue: 20"><div class="foil-art" aria-hidden="true"><span class="foil-score">01</span></div><p><strong>Nos escribís</strong>Completás el formulario de abajo.</p></li>
+        <li class="foil-card" style="--foil-hue: 26"><div class="foil-art" aria-hidden="true"><span class="foil-score">02</span></div><p><strong>Te mandamos el kit</strong>Con la audiencia, los formatos y ejemplos.</p></li>
+        <li class="foil-card" style="--foil-hue: 32"><div class="foil-art" aria-hidden="true"><span class="foil-score">03</span></div><p><strong>Armamos juntos la propuesta</strong>A la medida de tu marca.</p></li>
+      </ul>
+    </section>
+
+    <section class="form-section" id="form-partners" aria-labelledby="h-fp">
+      <p class="section-label">— Pedí el kit de medios</p>
+      <h2 class="about-title" id="h-fp">Contanos de tu marca</h2>
+      <form id="fPartners" novalidate data-endpoint="PARTNERS" data-ev="enviar_partner" data-ok="Gracias. Te escribimos en menos de 48 horas hábiles.">
+        <div class="f2">
+          <div class="field"><label for="p-nombre">Nombre</label><input type="text" id="p-nombre" name="nombre" autocomplete="name" required></div>
+          <div class="field"><label for="p-marca">Marca</label><input type="text" id="p-marca" name="marca" autocomplete="organization" required></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="p-rubro">Rubro</label><input type="text" id="p-rubro" name="rubro" required></div>
+          <div class="field"><label for="p-web">Web o Instagram</label><input type="text" id="p-web" name="web" required></div>
+        </div>
+        <fieldset>
+          <legend>¿Qué formato te interesa? <span class="opt">(podés marcar varios)</span></legend>
+          <div class="checks" data-group="formatos" data-required>
+            <label class="check"><input type="checkbox" name="formatos" value="Canje de catering"><span>Canje de catering</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Zócalo en el episodio"><span>Zócalo en el episodio</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Mención de Pablo"><span>Mención de Pablo</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Producto en la mesa"><span>Producto en la mesa</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="QR a una landing de la marca"><span>QR a una landing</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Paquete de reels"><span>Paquete de reels</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Presenta el programa"><span>Presenta el programa</span></label>
+            <label class="check"><input type="checkbox" name="formatos" value="Todavía no sé"><span>Todavía no sé</span></label>
+          </div>
+          <p class="err" data-err="formatos" role="alert"></p>
+        </fieldset>
+        <div class="field">
+          <label for="p-pres">Presupuesto aproximado</label>
+          <select id="p-pres" name="presupuesto" required>
+            <option value="">Elegí un rango</option>
+            <option>Canje de producto o servicio</option>
+            <option>Hasta USD 500</option>
+            <option>USD 500 a 1.500</option>
+            <option>USD 1.500 a 4.000</option>
+            <option>Más de USD 4.000</option>
+            <option>Prefiero conversarlo</option>
+          </select>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="p-email">Email</label><input type="email" id="p-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="p-wa">WhatsApp</label><input type="tel" id="p-wa" name="whatsapp" autocomplete="tel" required></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
+        <p class="fmsg" role="alert"></p>
+        <button class="btn-gold" type="submit">Quiero el kit de medios</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       VISTA PARTICIPAR
+       ================================================================== -->
+  <main class="view" id="v-participar" hidden>
+
+    <section class="page-hero" aria-labelledby="h-participar">
+      <p class="section-label">— Participar</p>
+      <h1 class="page-title" id="h-participar">¿Tenés algo para contarle al <em>mundo hispano</em>?</h1>
+      <p class="page-lead">Buscamos personas con una historia real y algo serio para decir sobre cómo comemos, cómo nos movemos y cómo pensamos.</p>
+      <a class="hero-mail hero-mail--gold page-cta" href="#form-participar">Quiero postularme</a>
+    </section>
+
+    <!-- ============ LOS TRES PILARES (servicios de tolva) ============ -->
+    <section class="services" id="pilares" aria-label="Los tres pilares">
+      <div class="services-media" aria-hidden="true">
+        <img class="is-active" data-service="0" src="assets/img/pablo-limon.webp" alt="" loading="lazy" width="600" height="800" />
+        <img data-service="1" src="assets/img/pablo-aire-libre.webp" alt="" loading="lazy" width="600" height="800" />
+        <img data-service="2" src="assets/img/jimena-4.webp" alt="" loading="lazy" width="600" height="800" />
+      </div>
+      <div class="services-list">
+        <p class="section-label">— Los tres pilares</p>
+        <ol>
+          <li class="service is-active" data-pilar="como">
+            <h3><span class="service-num">01</span>Soy lo que como</h3>
+            <p>Qué ponemos en el plato y por qué. Sin listas de prohibidos.</p>
+            <button class="partner-link" type="button" data-filtro="como">Ver episodios</button>
+          </li>
+          <li class="service" data-pilar="hago">
+            <h3><span class="service-num">02</span>Soy lo que hago</h3>
+            <p>Moverse, dormir, descansar. Hábitos que se pueden sostener.</p>
+            <button class="partner-link" type="button" data-filtro="hago">Ver episodios</button>
+          </li>
+          <li class="service" data-pilar="pienso">
+            <h3><span class="service-num">03</span>Soy lo que pienso</h3>
+            <p>Creencias, emociones y las historias que nos contamos.</p>
+            <button class="partner-link" type="button" data-filtro="pienso">Ver episodios</button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="partners" aria-label="Qué buscamos">
+      <p class="section-label">— Qué buscamos</p>
+      <ul class="partners-list formats">
+        <li class="partner"><div><h3>Profesionales</h3><p>Soy lo que como • Soy lo que hago • Soy lo que pienso</p></div><span class="partner-idx">01</span><p class="partner-detail">Con formación y experiencia en alguno de los tres pilares.</p></li>
+        <li class="partner"><div><h3>Historias de cambio</h3><p>Un antes y un después</p></div><span class="partner-idx">02</span><p class="partner-detail">Personas con una historia de cambio para contar.</p></li>
+        <li class="partner"><div><h3>Ideas simples</h3><p>Para la vida diaria</p></div><span class="partner-idx">03</span><p class="partner-detail">Ideas que se puedan explicar simple y bajar a la vida diaria.</p></li>
+      </ul>
+    </section>
+
+    <section class="partners partners--no" aria-label="Qué no">
+      <p class="section-label">— Qué no</p>
+      <ul class="partners-list formats">
+        <li class="partner"><div><h3>Promesas de cura</h3></div><span class="partner-idx">×</span></li>
+        <li class="partner"><div><h3>Ventas encubiertas</h3></div><span class="partner-idx">×</span></li>
+        <li class="partner"><div><h3>Dejar un tratamiento médico</h3><p>Posturas que lo pidan quedan afuera</p></div><span class="partner-idx">×</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ EPISODIO DESTACADO ============ -->
+    <section class="about feature" id="destacado" aria-label="Episodio destacado">
+      <h2 class="about-title" id="featTitle">El último episodio</h2>
+      <div class="feature-media" id="featMedia"></div>
+      <div class="about-copy" id="featCopy"></div>
+    </section>
+
+    <!-- ============ TODOS LOS EPISODIOS (carrusel 3D fijado) ============ -->
+    <section class="lots" id="episodios" aria-label="Todos los episodios">
+      <div class="lots-head">
+        <div>
+          <h2 class="lots-title">TODOS LOS<br>EPISODIOS</h2>
+          <ul class="pill-list lots-filters" role="group" aria-label="Filtrar episodios por pilar">
+            <li><button class="pill pill--accent" type="button" data-filtro="todos" aria-pressed="true">Todos</button></li>
+            <li><button class="pill" type="button" data-filtro="como" aria-pressed="false">Soy lo que como</button></li>
+            <li><button class="pill" type="button" data-filtro="hago" aria-pressed="false">Soy lo que hago</button></li>
+            <li><button class="pill" type="button" data-filtro="pienso" aria-pressed="false">Soy lo que pienso</button></li>
+          </ul>
+        </div>
+        <figure class="lots-head-media">
+          <img src="assets/img/set-centro-2.webp" alt="" loading="lazy" width="600" height="800" />
+        </figure>
+      </div>
+      <div class="lots-pin">
+        <div class="lots-track" id="epTrack" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOS INVITADOS (tarjetas foil fijadas) ============ -->
+    <section class="cupping" id="invitados" aria-label="Los invitados">
+      <h2 class="cupping-title">Los invitados</h2>
+      <div class="cupping-pin">
+        <ul class="cupping-track" id="guestTrack"></ul>
+      </div>
+    </section>
+
+    <!-- ============ EN SUS PALABRAS (reviews de tolva) ============ -->
+    <section class="reviews" aria-label="Frases de los invitados">
+      <h2 class="reviews-title">En sus palabras</h2>
+      <div class="reviews-marquee">
+        <ul class="reviews-row">
+          <li class="review-card">
+            <header><span class="avatar">LG</span><div><strong>Liliana Gastal</strong><span>Médica pediatra y Ayurveda</span></div></header>
+            <blockquote>“Si lo que hago para estar en paz me quita la paz, entonces no es por ahí.”</blockquote>
+          </li>
+          <li class="review-card">
+            <header><span class="avatar">NV</span><div><strong>Noelia Viski</strong><span>Licenciada en Nutrición y Ayurveda</span></div></header>
+            <blockquote>“No importa tanto lo que hacés, sino desde dónde lo hacés.”</blockquote>
+          </li>
+          <li class="review-card">
+            <header><span class="avatar">CG</span><div><strong>Claudia González de Vicenzo</strong><span>Facilitadora de autoconocimiento</span></div></header>
+            <blockquote>“Somos una gota del océano infinito.”</blockquote>
+          </li>
+          <li class="review-card">
+            <header><span class="avatar">SL</span><div><strong>Sebastián La Rosa</strong><span>Médico, especialista en longevidad</span></div></header>
+            <blockquote>“Soy cero dogmático.”</blockquote>
+          </li>
+          <li class="review-card">
+            <header><span class="avatar">PM</span><div><strong>Pablo Martín</strong><span>Cocinero y periodista</span></div></header>
+            <blockquote>“Gracias a vos por reencontrarte con tu mejor versión. Nos vemos la próxima.”</blockquote>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="about" aria-label="Cómo es grabar">
+      <h2 class="about-title">Cómo es grabar</h2>
+      <figure class="about-media">
+        <img src="assets/img/invitada.webp" alt="Una invitada sonríe en el set de Reencontrarse" loading="lazy" width="600" height="800" />
+      </figure>
+      <div class="about-copy">
+        <p>Cada invitado trae algo para poner sobre la mesa y Pablo arranca preguntando «¿por qué me trajiste…?». Antes de grabar te mandamos las preguntas de información y tu presentación, para que la apruebes.</p>
+        <ul class="pill-list about-pills">
+          <li class="pill">Charla de 45 a 55 minutos</li>
+          <li class="pill">En video</li>
+          <li class="pill pill--accent">Estudio en Buenos Aires</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="h-proc">
+      <h2 class="cupping-title" id="h-proc">El proceso, en cuatro pasos</h2>
+      <ul class="foil-grid foil-grid--4">
+        <li class="foil-card" style="--foil-hue: 14"><div class="foil-art" aria-hidden="true"><span class="foil-score">01</span></div><p><strong>Te postulás</strong>Con el formulario corto de abajo.</p></li>
+        <li class="foil-card" style="--foil-hue: 20"><div class="foil-art" aria-hidden="true"><span class="foil-score">02</span></div><p><strong>Leemos todo</strong>El equipo lee todas las postulaciones.</p></li>
+        <li class="foil-card" style="--foil-hue: 26"><div class="foil-art" aria-hidden="true"><span class="foil-score">03</span></div><p><strong>Te escribimos</strong>Si hay un tema para vos, completás el formulario completo de invitados.</p></li>
+        <li class="foil-card" style="--foil-hue: 32"><div class="foil-art" aria-hidden="true"><span class="foil-score">04</span></div><p><strong>Coordinamos la fecha</strong>Y nos vemos en el estudio.</p></li>
+      </ul>
+    </section>
+
+    <!-- ============ SUMATE (filas de tolva) ============ -->
+    <section class="partners" id="sumate" aria-label="Sumate">
+      <p class="section-label">— Sumate</p>
+      <ul class="partners-list">
+        <li class="partner">
+          <div><h3>La comunidad</h3><p>Sumate al canal de WhatsApp de Pablo • Link y QR</p></div>
+          <a class="partner-more partner-link" data-link="comunidad" data-ev="click_comunidad">Quiero sumarme</a>
+          <div class="partner-detail" id="qrBox"><span class="mark">[QR COMUNIDAD]</span></div>
+        </li>
+        <li class="partner">
+          <div><h3>Cocina con Pablo</h3><p>Cursos de cocina saludable y recetarios • En su tienda</p></div>
+          <a class="partner-more partner-link" data-link="tienda">Ir a la tienda</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="form-section" id="form-participar" aria-labelledby="h-fpa">
+      <p class="section-label">— Postulación</p>
+      <h2 class="about-title" id="h-fpa">Contanos quién sos</h2>
+      <form id="fParticipar" novalidate data-endpoint="PARTICIPAR" data-ev="enviar_postulacion" data-ok="Gracias. Leemos todas las postulaciones. Si tu tema encaja con lo que viene, te escribimos.">
+        <div class="f2">
+          <div class="field"><label for="a-nombre">Nombre y apellido</label><input type="text" id="a-nombre" name="nombre" autocomplete="name" required></div>
+          <div class="field"><label for="a-prof">Profesión u ocupación</label><input type="text" id="a-prof" name="profesion" required></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="a-mat">Matrícula profesional <span class="opt">(si corresponde)</span></label><input type="text" id="a-mat" name="matricula"></div>
+          <div class="field"><label for="a-ciudad">Ciudad y país</label><input type="text" id="a-ciudad" name="ciudad" autocomplete="address-level2" required></div>
+        </div>
+        <div class="field"><label for="a-redes">Instagram, YouTube o web</label><input type="text" id="a-redes" name="redes" required></div>
+        <fieldset>
+          <legend>Pilar de tu tema</legend>
+          <div class="checks" data-group="pilar" data-required>
+            <label class="check"><input type="radio" name="pilar" value="como"><span>Soy lo que como</span></label>
+            <label class="check"><input type="radio" name="pilar" value="hago"><span>Soy lo que hago</span></label>
+            <label class="check"><input type="radio" name="pilar" value="pienso"><span>Soy lo que pienso</span></label>
+          </div>
+          <p class="err" data-err="pilar" role="alert"></p>
+        </fieldset>
+        <div class="field"><label for="a-tema">¿De qué querés hablar?</label><textarea id="a-tema" name="tema" maxlength="300" required aria-describedby="c-tema"></textarea><div class="cnt" id="c-tema">0 / 300</div></div>
+        <div class="field"><label for="a-hist">Tu historia de cambio, en tres líneas</label><textarea id="a-hist" name="historia" maxlength="400" required aria-describedby="c-hist"></textarea><div class="cnt" id="c-hist">0 / 400</div></div>
+        <div class="field"><label for="a-link">Un video o audio donde se te escuche hablar <span class="opt">(link, opcional)</span></label><input type="url" id="a-link" name="link" placeholder="https://"></div>
+        <fieldset>
+          <legend>¿Podés grabar en Buenos Aires?</legend>
+          <div class="checks" data-group="buenos_aires" data-required>
+            <label class="check"><input type="radio" name="buenos_aires" value="Sí"><span>Sí</span></label>
+            <label class="check"><input type="radio" name="buenos_aires" value="No"><span>No</span></label>
+            <label class="check"><input type="radio" name="buenos_aires" value="A coordinar"><span>A coordinar</span></label>
+          </div>
+          <p class="err" data-err="buenos_aires" role="alert"></p>
+        </fieldset>
+        <div class="f2">
+          <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="a-wa">WhatsApp</label><input type="tel" id="a-wa" name="whatsapp" autocomplete="tel" required></div>
+        </div>
+        <div>
+          <label class="check check--plain"><input type="checkbox" name="acepto" value="Sí" required><span>Acepto que el equipo use estos datos para contactarme.</span></label>
+          <p class="err" data-err="acepto" role="alert"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="empresa_web" tabindex="-1" autocomplete="off"></label></div>
+        <p class="fmsg" role="alert"></p>
+        <button class="btn-gold" type="submit">Quiero postularme</button>
+      </form>
+    </section>
+  </main>
+
+  </div><!-- /site-main -->
+
+  <!-- ============ FOOTER (revelado claro) ============ -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-cta">
+      <h2 class="footer-title"><span>Nos vemos la próxima</span></h2>
+      <a class="footer-mail" data-link="contacto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7 7.500 6 7.500-6"/></svg>
+        Escribinos
+      </a>
+    </div>
+    <div class="footer-grid">
+      <nav class="footer-pages" aria-label="Pie de página">
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li data-privado="participar" hidden><a href="#episodios">Episodios</a></li>
+          <li data-privado="partners" hidden><a href="#partners">Partners</a></li>
+          <li data-privado="participar" hidden><a href="#participar">Participar</a></li>
+          <li><a data-link="comunidad" data-ev="click_comunidad">Comunidad</a></li>
+          <li><a data-link="tienda">Tienda de Pablo</a></li>
+        </ul>
+      </nav>
+      <div class="footer-socials">
+        <h3>Redes</h3>
+        <ul>
+          <li><a class="icon-btn icon-btn--light" data-link="igPodcast" data-solo-icono aria-label="Instagram del podcast"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/><circle class="dot" cx="16.800" cy="7.200" r="1.100"/></svg></a></li>
+          <li><a class="icon-btn icon-btn--light" data-link="igPablo" data-solo-icono aria-label="Instagram de Pablo Martín"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.500"/><path d="M5 20c.800-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/></svg></a></li>
+          <li><a class="icon-btn icon-btn--light" data-link="youtube" data-ev="click_youtube" data-solo-icono aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10.500 9.500 4 2.500-4 2.500Z"/></svg></a></li>
+          <li><a class="icon-btn icon-btn--light" data-link="spotify" data-ev="click_spotify" data-solo-icono aria-label="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 10.500c2.600-.800 4.900-.500 7 .800M9 13.200c2-.600 3.700-.300 5.400.700"/></svg></a></li>
+        </ul>
+        <p class="footer-credit"><span>Una producción de</span> <a class="footer-creadores" data-link="igCreadores" data-solo-icono aria-label="Creadores de Alimentos"><img src="assets/logo-creadores.webp" alt="Creadores de Alimentos" width="560" height="129" loading="lazy" /></a></p>
+        <p class="footer-credit footer-credit--lawen">Presenta Lawen, marca aliada.</p>
+      </div>
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-oscuro.webp" alt="Reencontrarse Podcast" width="600" height="319" loading="lazy" />
+        <a class="btn-dark" data-link="youtube" data-ev="click_youtube">Ver en YouTube</a>
+      </div>
+    </div>
+    <p class="footer-aviso"><strong>Aviso:</strong> El contenido de este podcast es informativo y no reemplaza la consulta con un profesional de la salud.</p>
+  </footer>
+
+  <!-- Copia de episodios.json para cuando la página se abre sin servidor. La genera actualizar.py -->
+  <script type="application/json" id="datos-respaldo">{"episodios": [{"numero": 1, "invitado": "Sebastián La Rosa", "profesion": "Médico, especialista en longevidad", "pilar": "hago", "pregunta": "¿La fuerza de tu mano dice cuánto vas a vivir?", "fecha": "", "youtube": "", "spotify": "", "miniatura": "assets/img/inv-seba.webp"}, {"numero": 2, "invitado": "Sebastián La Rosa", "profesion": "Médico, desarrolla algoritmos para personalizar la salud", "pilar": "como", "pregunta": "¿Una mujer de 60 debería tomar creatina?", "fecha": "", "youtube": "", "spotify": "", "miniatura": "assets/img/inv-seba.webp"}, {"numero": 3, "invitado": "Claudia González de Vicenzo", "profesion": "Facilitadora de procesos de autoconocimiento", "pilar": "pienso", "pregunta": "¿Por qué tanta gente siente que no pertenece a este mundo?", "fecha": "", "youtube": "", "spotify": "", "miniatura": "assets/img/inv-claudia.webp"}, {"numero": 4, "invitado": "Florencia García", "profesion": "Licenciada en Enfermería, fundadora de Lawen (marca aliada)", "pilar": "como", "pregunta": "¿Natural es lo mismo que seguro?", "fecha": "", "youtube": "", "spotify": "", "miniatura": ""}, {"numero": 5, "invitado": "Jimena La Torre", "profesion": "Astróloga y escritora", "pilar": "pienso", "pregunta": "[PREGUNTA DEL EPISODIO]", "fecha": "", "youtube": "", "spotify": "", "miniatura": "assets/img/jimena-2.webp"}], "invitados": [{"nombre": "Sebastián La Rosa", "profesion": "Médico, especialista en longevidad", "instagram": "dr.larosa", "foto": "assets/img/inv-seba.webp"}, {"nombre": "Jimena La Torre", "profesion": "Astróloga y escritora", "instagram": "jimenalatorre", "foto": "assets/img/jimena-3.webp"}, {"nombre": "Claudia González de Vicenzo", "profesion": "Facilitadora de autoconocimiento y constelaciones", "instagram": "claudiagdv", "foto": "assets/img/inv-claudia.webp"}, {"nombre": "Liliana Gastal", "profesion": "Médica pediatra y Ayurveda", "instagram": "institutoayurveda", "foto": "assets/img/inv-liliana.webp"}, {"nombre": "Noelia Viski", "profesion": "Licenciada en Nutrición y Ayurveda", "instagram": "institutoayurveda", "foto": "assets/img/inv-noelia.webp"}, {"nombre": "Mariano Parapar", "profesion": "Médico homeópata", "instagram": "dr.marianoparapar", "foto": "assets/img/inv-mariano.webp"}, {"nombre": "Florencia García", "profesion": "Lic. en Enfermería, fundadora de Lawen (marca aliada)", "instagram": "lawen.labs", "foto": ""}, {"nombre": "Soledad Maloberti", "profesion": "Veterinaria y terapeuta en flores de Bach", "instagram": "camino_del_almaok", "foto": ""}, {"nombre": "Claudio Vlach", "profesion": "Licenciado en Nutrición, Creadores de Alimentos", "instagram": "creadoresdealimentos", "foto": ""}]}</script>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/app.js?v=5"></script>
+  <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
+</body>
+</html>
