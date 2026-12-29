@@ -115,6 +115,7 @@
       if (GA4_ID) gtag("event", "page_view", { page_title: VISTAS[v].t, page_location: location.href });
       if (META_PIXEL_ID && window.fbq) fbq("track", "PageView");
       videoHero();
+      videoBts();
       refrescar();                 // ScrollTrigger recalcula con la vista nueva y después se sube
       window.scrollTo(0, 0);
       if (!destino) requestAnimationFrame(() => window.scrollTo(0, 0));
@@ -138,6 +139,24 @@
     if (!hv.getAttribute("src")) return;
     if (vistaActual === "inicio" && !pausado) hv.play().catch(() => {}); else hv.pause();
   }
+
+  /* ---------- Video "detrás de escena" de Partners: se carga recién al abrir esa vista ---------- */
+  function videoBts() {
+    const bv = $("#btsVideo"), bb = $("#btsPause");
+    if (!bv) return;
+    const quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
+    bb.textContent = quieto ? "▶" : "❚❚"; bb.setAttribute("aria-pressed", quieto);
+    bb.setAttribute("aria-label", quieto ? "Reproducir el video" : "Pausar el video");
+    const ahorro = navigator.connection && navigator.connection.saveData && !bv.dataset.pausado;
+    if (vistaActual === "partners" && !quieto && !ahorro) {
+      if (!bv.getAttribute("src")) bv.src = "assets/partners-bts.mp4";
+      bv.play().catch(() => {});
+    } else bv.pause();
+  }
+  $("#btsPause").addEventListener("click", () => {
+    const bv = $("#btsVideo"), quieto = bv.dataset.pausado ? bv.dataset.pausado === "1" : calmo;
+    bv.dataset.pausado = quieto ? "0" : "1"; videoBts();
+  });
   function pintaPausa() {
     hb.textContent = pausado ? "▶" : "❚❚"; hb.setAttribute("aria-pressed", pausado);
     hb.setAttribute("aria-label", pausado ? "Reproducir el video" : "Pausar el video");

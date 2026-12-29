@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/hero-wide.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=5" />
-  <link rel="stylesheet" href="css/reencontrarse.css?v=16" />
+  <link rel="stylesheet" href="css/reencontrarse.css?v=17" />
 
   <script type="application/ld+json">
   {
@@ -119,7 +119,12 @@
        ================================================================== -->
   <main class="view" id="v-partners" hidden>
 
-    <section class="page-hero" aria-labelledby="h-partners">
+    <section class="page-hero page-hero--bts" aria-labelledby="h-partners">
+      <div class="bts-media" aria-hidden="true">
+        <video id="btsVideo" muted loop playsinline preload="none" poster="assets/partners-bts.webp"></video>
+      </div>
+      <p class="rec"><span class="rec-dot" aria-hidden="true"></span><span class="rec-txt">REC</span><span class="rec-label">Detrás de escena</span></p>
+      <button class="hero-pause bts-pause" id="btsPause" type="button" aria-pressed="false" aria-label="Pausar el video">❚❚</button>
       <p class="section-label">— Partners</p>
       <h1 class="page-title" id="h-partners">Tu marca, dentro de una conversación que la gente <em>elige escuchar</em>.</h1>
       <p class="page-lead">Reencontrarse es el podcast de vida consciente de Pablo Martín. Una comunidad que lo sigue hace años por lo que cocina y por cómo elige.</p>
@@ -589,7 +594,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="js/config.js?v=3"></script>
   <script src="js/main.js?v=3"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
   <noscript><p style="padding:6rem 1.25rem;text-align:center">Para ver los episodios necesitás activar JavaScript en tu navegador.</p></noscript>
 </body>
 </html>
