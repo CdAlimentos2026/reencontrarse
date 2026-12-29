@@ -460,7 +460,7 @@
       let m = ""; const v = el.value.trim();
       if (!v) m = "Completá este campo.";
       else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) m = "Revisá el email.";
-      else if (el.type === "tel" && v.replace(/\D/g, "").length < 8) m = "Poné el número con código de área.";
+      else if (el.type === "tel" && v.replace(/\D/g, "").replace(/^0+/, "").length < 7) m = "Poné el número con código de área, sin el 0.";
       errorDe(el, m); if (m && !primero) primero = el;
     });
     $$("input[type=url]", form).forEach(el => { const v = el.value.trim(); const m = v && !/^https?:\/\/\S+\.\S+/.test(v) ? "Pegá el link completo, con https://" : ""; errorDe(el, m); if (m && !primero) primero = el; });
@@ -474,6 +474,22 @@
     if (primero) primero.focus();
     return !primero;
   }
+  /* Teléfono: selector de país con su código, para que el número llegue bien armado */
+  const PAISES = [["Argentina", "54", "11 2345 6789"], ["Uruguay", "598", "94 123 456"], ["Chile", "56", "9 1234 5678"], ["Paraguay", "595", "981 123 456"],
+    ["Bolivia", "591", "7 123 4567"], ["Brasil", "55", "11 91234 5678"], ["Perú", "51", "912 345 678"], ["Colombia", "57", "300 123 4567"],
+    ["Ecuador", "593", "99 123 4567"], ["Venezuela", "58", "412 123 4567"], ["México", "52", "55 1234 5678"], ["España", "34", "612 345 678"],
+    ["Estados Unidos", "1", "305 123 4567"], ["Otro país", "", "código de país y número"]];
+  $$('input[type="tel"]').forEach(tel => {
+    const fila = document.createElement("div"); fila.className = "tel-fila";
+    const sel = document.createElement("select"); sel.name = "pais_codigo"; sel.setAttribute("aria-label", "País del número"); sel.autocomplete = "tel-country-code";
+    PAISES.forEach(([pais, cod, ej]) => { const o = document.createElement("option"); o.value = cod; o.dataset.pais = pais; o.dataset.ej = ej; o.textContent = cod ? pais + " +" + cod : pais; sel.appendChild(o); });
+    tel.parentElement.insertBefore(fila, tel); fila.appendChild(sel); fila.appendChild(tel);
+    tel.inputMode = "tel"; tel.autocomplete = "tel-national";
+    const ejemplo = () => { tel.placeholder = sel.options[sel.selectedIndex].dataset.ej; };
+    sel.addEventListener("change", ejemplo); ejemplo();
+    tel.addEventListener("input", () => { const limpio = tel.value.replace(/[^\d\s+-]/g, ""); if (limpio !== tel.value) tel.value = limpio; });
+  });
+
   $$("form").forEach(form => {
     const inicio = Date.now();
     form.addEventListener("submit", async e => {
@@ -482,6 +498,16 @@
       if (!validar(form)) return;
       const fd = new FormData(form), datos = {};
       for (const [k, v] of fd.entries()) datos[k] = datos[k] ? datos[k] + ", " + v : String(v).trim();
+      /* el WhatsApp sale armado: +código de país y el número sin ceros ni signos */
+      if (datos.whatsapp) {
+        const cod = (datos.pais_codigo || "").replace(/\D/g, "");
+        let num = datos.whatsapp.replace(/\D/g, "").replace(/^0+/, "");
+        if (cod && num.startsWith(cod) && num.length > cod.length + 7) num = num.slice(cod.length);
+        const sel = $("select[name=pais_codigo]", form);
+        datos.pais = sel ? sel.options[sel.selectedIndex].dataset.pais : "";
+        datos.whatsapp = (cod ? "+" + cod + " " : "+") + num;
+      }
+      delete datos.pais_codigo;
       const esBot = datos.empresa_web || Date.now() - inicio < 2500;   // campo trampa o envío instantáneo
       delete datos.empresa_web;
       Object.assign(datos, { formulario: form.dataset.endpoint.toLowerCase(), pagina: location.href }, Object.fromEntries(UTM_KEYS.map(k => [k, UTM[k] || ""])));
