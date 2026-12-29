@@ -154,7 +154,7 @@
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
 .stats li { padding: 18px 12px 18px 0; border-bottom: 1px solid var(--line); }
 .stats strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; color: var(--ember); }
-.stats span { font-size: var(--step-small); color: var(--smoke); }
+.stats li > span { font-size: var(--step-small); color: var(--smoke); }
 .stats--row { margin-top: 40px; }
 .stats-note { margin-top: 12px; font-size: 0.8rem !important; color: var(--smoke); }
 .about-pills { margin-top: 28px; }
@@ -416,3 +416,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 .bts-mover svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; }
 .bts-mover[hidden] { display: none; }
+
+/* Números de Pablo: logo arriba y contador que sube desde cero */
+.stat-ico { display: block; width: 26px; height: 26px; margin-bottom: 12px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.stat-ico .lleno { fill: var(--gold); stroke: none; }
+.stats strong { font-variant-numeric: tabular-nums; white-space: nowrap; }

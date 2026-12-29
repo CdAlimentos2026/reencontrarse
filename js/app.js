@@ -229,6 +229,24 @@
     if (document.readyState === "complete") cargar(); else window.addEventListener("load", cargar);
   }
 
+  /* ---------- Números de Pablo: cuentan desde cero cuando entran en pantalla ---------- */
+  if ("IntersectionObserver" in window) {
+    const contar = lista => {
+      const t0 = performance.now(), dur = 1800, ns = $$(".cuenta", lista);
+      const paso = t => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);   // frena al llegar
+        ns.forEach(n => { n.textContent = Math.round(Number(n.dataset.hasta) * e); });
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      ns.forEach(n => { n.textContent = "0"; });
+      requestAnimationFrame(paso);
+    };
+    const ojo = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { ojo.unobserve(e.target); contar(e.target); }
+    }), { threshold: 0.5 });
+    $$(".stats").forEach(l => ojo.observe(l));
+  }
+
   /* ---------- Episodios e invitados ---------- */
   let EPS = [], filtro = "todos";
   const ytId = u => (String(u || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || "";
