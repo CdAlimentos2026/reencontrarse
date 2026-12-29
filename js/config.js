@@ -24,7 +24,8 @@ const LINKS = {
   igCreadores: "https://www.instagram.com/creadoresdealimentos/",
   contacto:    ""                                           // mailto:... o link de WhatsApp
 };
-/* Pestañas ocultas: solo se abren con tudominio.com/#clave.
+/* Pestañas ocultas: solo se abren con tudominio.com/clave (o tudominio.com/#clave).
+   Si cambiás una clave, renombrá también la carpeta que lleva ese nombre.
    Para cortar un link ya compartido, cambiá la clave. Para que la pestaña sea pública, dejala vacía "".
    Ojo: oculta, no protegida. El contenido igual está en el código de la página. */
 const CLAVES = {
