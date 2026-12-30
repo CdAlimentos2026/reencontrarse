@@ -16,7 +16,6 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (calmo) document.querySelectorAll(".hero-ep-vid").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });   // queda la miniatura fija
   const refrescar = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
 
   /* ---------- Seguimiento: GA4 y píxel de Meta ---------- */
