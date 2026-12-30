@@ -22,7 +22,7 @@ const LINKS = {
   whatsappPablo: "https://whatsapp.com/channel/0029Vb6taNj7tkj2rBu7kK1s",
   lawen:       "https://www.lawenlabs.com.ar",
   igCreadores: "https://www.instagram.com/creadoresdealimentos/",
-  contacto:    ""                                           // mailto:... o link de WhatsApp
+  contacto:    "mailto:reencontrarsepodcast@gmail.com"                                           // mailto:... o link de WhatsApp
 };
 /* Pestañas ocultas: solo se abren con tudominio.com/clave (o tudominio.com/#clave).
    Si cambiás una clave, renombrá también la carpeta que lleva ese nombre.
