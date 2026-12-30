@@ -5,9 +5,9 @@
 
   const MARCAS = { youtube: "LINK YOUTUBE", spotify: "LINK SPOTIFY", igPodcast: "LINK INSTAGRAM PODCAST", comunidad: "LINK COMUNIDAD", contacto: "EMAIL CONTACTO" };
   const VISTAS = {
-    inicio:     { t: "Reencontrarse · El podcast de vida consciente de Pablo Martín", d: "Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín." },
-    partners:   { t: "Partners · Sumá tu marca a Reencontrarse", d: "Tu marca, dentro de una conversación que la gente elige escuchar. Contanos de tu marca y te contactamos para charlar." },
-    participar: { t: "Participar · Postulate como invitado de Reencontrarse", d: "Buscamos personas con una historia real y algo serio para decir sobre cómo comemos, cómo nos movemos y cómo pensamos." }
+    inicio:     { t: "Reencontrarse | podcast", d: "Conversaciones para vivir más consciente: lo que comés, lo que hacés y lo que pensás. Con Pablo Martín." },
+    partners:   { t: "Reencontrarse | podcast", d: "Tu marca, dentro de una conversación que la gente elige escuchar. Contanos de tu marca y te contactamos para charlar." },
+    participar: { t: "Reencontrarse | podcast", d: "Buscamos personas con una historia real y algo serio para decir sobre cómo comemos, cómo nos movemos y cómo pensamos." }
   };
   const PILARES = { como: "Soy lo que como", hago: "Soy lo que hago", pienso: "Soy lo que pienso" };
   const TONO = { como: 30, hago: 8, pienso: 34 };
