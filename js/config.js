@@ -6,7 +6,7 @@ const ENDPOINT_PARTNERS   = "";   // URL del Apps Script (termina en /exec)
 const ENDPOINT_PARTICIPAR = "";   // puede ser la misma URL
 const GA4_ID        = "";         // ej. G-XXXXXXXXXX
 const META_PIXEL_ID = "";         // ej. 1234567890
-const DOMINIO       = "";         // ej. https://reencontrarse.com
+const DOMINIO       = "https://reencontrarsepodcast.com.ar";         // ej. https://reencontrarse.com
 const LINKS = {
   youtube:     "https://www.youtube.com/@PabloMartinChef",                                          // canal o playlist del podcast
   spotify:     "https://open.spotify.com/show/5IHUWadyj2WEvNmuFeKRlf",                                          // show en Spotify
