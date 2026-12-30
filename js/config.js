@@ -29,7 +29,7 @@ const LINKS = {
    Para cortar un link ya compartido, cambiá la clave. Para que la pestaña sea pública, dejala vacía "".
    Ojo: oculta, no protegida. El contenido igual está en el código de la página. */
 const CLAVES = {
-  partners:   "marcas-vf27fwvr",
+  partners:   "auspicios",
   participar: "invitados-r4w5pyn4"   // incluye Episodios e Invitados
 };
 const QR_COMUNIDAD = "";          // imagen del QR, ej. assets/qr-comunidad.webp
